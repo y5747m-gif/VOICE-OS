@@ -75,7 +75,7 @@ internal fun VoiceStage(
     Box(Modifier.fillMaxWidth().clip(shape).background(Brush.verticalGradient(listOf(palette.stageTop, palette.stageBottom)))
         .border(1.dp, palette.line, shape)) {
         Canvas(Modifier.matchParentSize()) {
-            val mark = if (palette.dark) Color(0xFFACADFC) else Color(0xFF5243A5)
+            val mark = if (palette.dark) Color(0xFF93C5FD) else Color(0xFF1E40AF)
             val spacing = 23.dp.toPx()
             for (i in 1..(size.width / spacing).toInt()) {
                 for (j in 1..(size.height / spacing).toInt()) {
@@ -126,17 +126,17 @@ private fun Orb(modifier: Modifier, orbitState: State<Float>?, level: () -> Floa
         val pulse = (sin(phase * 2) + 1f) * .5f
         val outer = size.minDimension * .485f
         val core = size.minDimension * (.297f + level() * .021f + pulse * .008f)
-        val violet = Color(0xFF8B57FF)
+        val blue = Color(0xFF3B82F6)
         val cyan = Color(0xFF9AF2FF)
         val ice = Color(0xFFD6E3FF)
-        val ring = if (dark) Color(0xFFABA2FF) else Color(0xFF6448CB)
-        val wash = if (listening) Color(0xFF42CCFF) else Color(0xFF8062FF)
+        val ring = if (dark) Color(0xFF60A5FA) else Color(0xFF2563EB)
+        val wash = if (listening) Color(0xFF38BDF8) else Color(0xFF2563EB)
         fun orbit(rad: Float, angle: Float) = Offset(center.x + cos(angle) * rad, center.y + sin(angle) * rad)
         fun arc(rad: Float, start: Float, length: Float, tint: Color, stroke: Float) {
             drawArc(tint, start, length, false, center - Offset(rad, rad), Size(2 * rad, 2 * rad), style = Stroke(stroke, cap = StrokeCap.Round))
         }
 
-        drawCircle(Brush.radialGradient(listOf(wash.copy(alpha = .72f), violet.copy(alpha = .23f), Color.Transparent),
+        drawCircle(Brush.radialGradient(listOf(wash.copy(alpha = .72f), blue.copy(alpha = .23f), Color.Transparent),
             center, outer), outer, center)
         drawCircle(ring.copy(alpha = .23f), outer * .94f, center, style = Stroke(.65.dp.toPx()))
         drawCircle(ring.copy(alpha = .14f), outer * .79f, center, style = Stroke(.75.dp.toPx()))
@@ -154,9 +154,9 @@ private fun Orb(modifier: Modifier, orbitState: State<Float>?, level: () -> Floa
         val bounds = Rect(center - Offset(core, core), Size(core * 2, core * 2))
         val disk = Path().apply { addOval(bounds) }
         clipPath(disk) {
-            drawCircle(Brush.radialGradient(listOf(Color(0xFF639BFF), Color(0xFF392375), Color(0xFF111838), Color(0xFF0B1232)),
+            drawCircle(Brush.radialGradient(listOf(Color(0xFF3B82F6), Color(0xFF172554), Color(0xFF0A1A33), Color(0xFF020617)),
                 center - Offset(core * .41f, core * .5f), core * 1.75f), core * 2, center)
-            drawCircle(Brush.radialGradient(listOf(Color(0xFFB18AFF).copy(alpha = .65f), Color.Transparent),
+            drawCircle(Brush.radialGradient(listOf(Color(0xFF38BDF8).copy(alpha = .65f), Color.Transparent),
                 center + Offset(core * .65f, core * .56f), core * 1.26f), core * 2, center)
             rotate(-15f + sin(phase) * 12f, center) {
                 for (i in 0..14) {
@@ -168,7 +168,7 @@ private fun Orb(modifier: Modifier, orbitState: State<Float>?, level: () -> Floa
                             center.x - core * .29f, center.y + core * .83f + offset - lift,
                             center.x + core * 1.2f, center.y + core * .07f + offset)
                     }
-                    drawPath(line, Brush.linearGradient(listOf(cyan.copy(alpha = .85f), ice.copy(alpha = .68f), violet.copy(alpha = .92f)),
+                    drawPath(line, Brush.linearGradient(listOf(cyan.copy(alpha = .85f), ice.copy(alpha = .68f), blue.copy(alpha = .92f)),
                         center - Offset(core, core), center + Offset(core, core)),
                         alpha = if (i % 4 == 0) .82f else .45f, style = Stroke(if (i % 4 == 0) 1.15.dp.toPx() else .68.dp.toPx()))
                 }
@@ -176,17 +176,17 @@ private fun Orb(modifier: Modifier, orbitState: State<Float>?, level: () -> Floa
             drawCircle(Brush.radialGradient(listOf(ice.copy(alpha = .58f), Color.Transparent),
                 center - Offset(core * .42f, core * .5f), core * .55f), core * 2, center)
         }
-        drawCircle(Brush.sweepGradient(listOf(violet, cyan, ice, Color(0xFF515DC5), violet), center), core, center,
+        drawCircle(Brush.sweepGradient(listOf(blue, cyan, ice, Color(0xFF2563EB), blue), center), core, center,
             style = Stroke(1.55.dp.toPx()))
         arc(core * 1.05f, 190f, 81f, cyan.copy(alpha = .65f), .8.dp.toPx())
-        arc(core * 1.04f, 11f, 79f, violet.copy(alpha = .63f), 1.15.dp.toPx())
+        arc(core * 1.04f, 11f, 79f, blue.copy(alpha = .63f), 1.15.dp.toPx())
         for (i in 0..8) {
             val a = phase + i * (PI.toFloat() / 4.5f)
             val r = outer * (.82f + .126f * abs(cos(i * 8f)))
             drawCircle(ring.copy(alpha = .36f + (i % 3) * .17f), (if (i % 3 == 0) 1.3f else .72f).dp.toPx(), orbit(r, a))
         }
         val marker = orbit(outer * .94f, phase + .08f)
-        drawCircle(if (dark) cyan else violet, 2.65.dp.toPx(), marker)
+        drawCircle(if (dark) cyan else blue, 2.65.dp.toPx(), marker)
         drawCircle(ring.copy(alpha = .5f), 5.2.dp.toPx(), marker, style = Stroke(.67.dp.toPx()))
     }
 }

@@ -2,13 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { deepLinkFor, isAndroidDevice, parseDeepLink, planAutoLaunch } from '../src/app-bridge.mjs';
 
-test('deep links use the voiceos scheme and round-trip the catalogue action', () => {
-  assert.equal(deepLinkFor('youtube'), 'voiceos://open?action=youtube');
+test('deep links use the faresblur scheme and round-trip the catalogue action', () => {
+  assert.equal(deepLinkFor('youtube'), 'faresblur://open?action=youtube');
   assert.equal(parseDeepLink(deepLinkFor('whatsapp')), 'whatsapp');
-  assert.equal(parseDeepLink('voiceos://open?action='), null);
-  assert.equal(parseDeepLink('https://voiceos.example/open?action=youtube'), null);
-  assert.equal(parseDeepLink('voiceos://other?action=youtube'), null);
-  assert.equal(deepLinkFor(''), 'voiceos://open?action=');
+  assert.equal(parseDeepLink('faresblur://open?action='), null);
+  assert.equal(parseDeepLink('https://faresblur.example/open?action=youtube'), null);
+  assert.equal(parseDeepLink('faresblur://other?action=youtube'), null);
+  assert.equal(deepLinkFor(''), 'faresblur://open?action=');
+  // Links minted before the rename keep parsing.
+  assert.equal(parseDeepLink('voiceos://open?action=youtube'), 'youtube');
 });
 
 test('Android user agents are detected without false positives', () => {

@@ -22,7 +22,7 @@ class AssistantSmokeTest {
 
     @Test fun actualBatteryReadingAndUnsupportedRequestUseTheSameScreen() {
         val activity = compose.activity
-        val language = (activity.application as VoiceOsApplication).settings.state.value.language
+        val language = (activity.application as FaresBlurApplication).settings.state.value.language
         val local = activity.localized(language)
         val capacity = activity.getSystemService(BatteryManager::class.java)
             ?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)

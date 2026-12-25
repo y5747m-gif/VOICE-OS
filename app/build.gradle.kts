@@ -7,18 +7,20 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
-val siteUrl = providers.gradleProperty("voiceOsSiteUrl")
+val siteUrl = providers.gradleProperty("faresBlurSiteUrl")
+    .orElse(providers.gradleProperty("voiceOsSiteUrl"))
+    .orElse(providers.environmentVariable("FARES_BLUR_SITE_URL"))
     .orElse(providers.environmentVariable("VOICE_OS_SITE_URL")).orElse("").get().trim()
 if (siteUrl.isNotEmpty()) {
     val site = URI(siteUrl)
     require(site.scheme.equals("https", ignoreCase = true) && site.host != null && site.rawUserInfo == null &&
         site.rawQuery == null && site.rawFragment == null && site.rawPath in listOf("", "/") &&
         (site.port == -1 || site.port in 1..65535) && siteUrl.length <= 300) {
-        "voiceOsSiteUrl must be an HTTPS site origin, e.g. https://example.org"
+        "faresBlurSiteUrl must be an HTTPS site origin, e.g. https://example.org"
     }
 }
-val appCode = providers.gradleProperty("voiceOsVersionCode").orElse("4").get().toInt()
-val appVersion = providers.gradleProperty("voiceOsVersionName").orElse("0.4.0").get()
+val appCode = providers.gradleProperty("faresBlurVersionCode").orElse(providers.gradleProperty("voiceOsVersionCode")).orElse("4").get().toInt()
+val appVersion = providers.gradleProperty("faresBlurVersionName").orElse(providers.gradleProperty("voiceOsVersionName")).orElse("0.4.0").get()
 require(appCode in 1..2_100_000_000) { "Invalid Android versionCode" }
 require(appVersion.matches(Regex("[A-Za-z0-9][A-Za-z0-9_.+-]{0,31}"))) { "Invalid Android versionName" }
 

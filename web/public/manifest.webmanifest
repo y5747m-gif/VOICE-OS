@@ -8,11 +8,11 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f6ecf8",
-  "theme_color": "#f6ecf8",
+  "background_color": "#030712",
+  "theme_color": "#050b18",
   "icons": [
-    { "src": "/icons/voice-os-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icons/voice-os-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/icons/voice-os-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/icons/fares-blur-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/fares-blur-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/fares-blur-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

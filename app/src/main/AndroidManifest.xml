@@ -28,25 +28,27 @@
     </queries>
 
     <application
-        android:name=".VoiceOsApplication"
+        android:name=".FaresBlurApplication"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="false"
-        android:icon="@drawable/voice_os_icon"
+        android:icon="@drawable/fares_blur_icon"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.VoiceOs"
+        android:theme="@style/Theme.FaresBlur"
         android:usesCleartextTraffic="false">
         <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- voiceos://open?action=<catalogue key> — the web edition hands commands straight to the app. -->
+            <!-- faresblur://open?action=<catalogue key> — the web edition hands commands straight to the app.
+                 The legacy voiceos scheme stays so links from older web pages still open the app. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="faresblur" android:host="open" />
                 <data android:scheme="voiceos" android:host="open" />
             </intent-filter>
         </activity>

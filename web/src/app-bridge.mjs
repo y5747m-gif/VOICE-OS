@@ -1,22 +1,25 @@
-// Native app bridge for VOICE OS Web.
+// Native app bridge for Fares Blur Web.
 //
 // The web edition keeps opening official sites, and on Android it also detects the installed
-// VOICE OS app and sends commands straight to it. When the app is not installed, the user is
+// Fares Blur app and sends commands straight to it. When the app is not installed, the user is
 // taken directly to the download location instead of being left on a dead end.
 
+// Android applicationId of the installed Fares Blur app. It stays stable across the
+// rename so existing installs receive updates in place instead of as a separate app.
 export const NATIVE_APP_ID = 'ai.voiceos';
 export const DEEP_LINK_HOST = 'open';
 
-/** One canonical deep link per catalogue action, e.g. voiceos://open?action=youtube */
+/** One canonical deep link per catalogue action, e.g. faresblur://open?action=youtube */
 export function deepLinkFor(actionId) {
-  return `voiceos://${DEEP_LINK_HOST}?action=${encodeURIComponent(actionId ?? '')}`;
+  return `faresblur://${DEEP_LINK_HOST}?action=${encodeURIComponent(actionId ?? '')}`;
 }
 
 /** Reverse of deepLinkFor, used by tests and defensive parsing on the web side. */
 export function parseDeepLink(raw) {
   try {
     const url = new URL(raw);
-    if (url.protocol !== 'voiceos:' || url.hostname !== DEEP_LINK_HOST) return null;
+    // 'voiceos:' is the pre-rename scheme, accepted so links from older pages still parse.
+    if (!['faresblur:', 'voiceos:'].includes(url.protocol) || url.hostname !== DEEP_LINK_HOST) return null;
     const action = url.searchParams.get('action') ?? '';
     return action || null;
   } catch {
@@ -74,9 +77,9 @@ export function detectNativeApp(force = false) {
 
     iframe.setAttribute('aria-hidden', 'true');
     iframe.style.display = 'none';
-    // The native app answers voiceos://open/ping by taking over the browser; an unhandled
+    // The native app answers faresblur://open/ping by taking over the browser; an unhandled
     // scheme never loads, so the timeout below settles the probe as "missing".
-    iframe.src = `voiceos://${DEEP_LINK_HOST}/ping`;
+    iframe.src = `faresblur://${DEEP_LINK_HOST}/ping`;
     iframe.onload = () => { /* custom schemes never complete a load; fall through to timeout */ };
     iframe.onerror = () => finish('missing');
     document.body.appendChild(iframe);

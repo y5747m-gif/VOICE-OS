@@ -51,7 +51,7 @@ export function voiceLine({ locale, code, actionId }) {
   if (locale !== 'ar' && locale !== 'en') return null;
   const ar = locale === 'ar';
   switch (code) {
-    case 'sample': return ar ? 'أهلًا، أنا فويس أو إس. قول أمر واحد، وأنا أساعدك تفتح الموقع المطلوب.' : 'Hi, I’m Voice OS. Say one command, and I’ll help you open the right website.';
+    case 'sample': return ar ? 'أهلًا، أنا فارس بلور. قول أمر واحد، وأنا أساعدك تفتح الموقع المطلوب.' : 'Hi, I’m Fares Blur. Say one command, and I’ll help you open the right website.';
     case 'opened': {
       const action = actionById(actionId);
       if (!action) return null;

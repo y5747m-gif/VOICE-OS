@@ -13,4 +13,4 @@ createWebServer({ directory, voice: { apiKey: process.env.ELEVENLABS_API_KEY }, 
   commandModel: process.env.GROQ_COMMAND_MODEL,
 }, android: {
   directory: process.env.ANDROID_RELEASE_DIR, signer: process.env.ANDROID_SIGNER_SHA256,
-} }).listen(port, '0.0.0.0', () => console.log(`VOICE OS Web listening on port ${port}`));
+} }).listen(port, '0.0.0.0', () => console.log(`Fares Blur Web listening on port ${port}`));

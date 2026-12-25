@@ -7,7 +7,7 @@ import ai.voiceos.memory.NicknameStore
 import ai.voiceos.settings.SettingsStore
 import ai.voiceos.shield.ShieldStore
 
-class VoiceOsApplication : Application() {
+class FaresBlurApplication : Application() {
     internal val settings by lazy { SettingsStore(this) }
     internal val shield by lazy { ShieldStore(this) }
     internal val memory by lazy { NicknameStore(this) }

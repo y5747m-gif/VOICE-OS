@@ -27,32 +27,32 @@ internal data class VoiceColors(
 )
 
 private val night = darkColorScheme(
-    primary = Color(0xFFC6B7FF), onPrimary = Color(0xFF211246),
-    primaryContainer = Color(0xFF29244B), onPrimaryContainer = Color(0xFFE6DCFF),
+    primary = Color(0xFF93C5FD), onPrimary = Color(0xFF0A1E3C),
+    primaryContainer = Color(0xFF142A4D), onPrimaryContainer = Color(0xFFDBEAFE),
     secondary = Color(0xFF94CBFF), onSecondary = Color(0xFF0A2746),
-    tertiary = Color(0xFF8EE8D7), onTertiary = Color(0xFF09352D),
-    background = Color(0xFF090B15), onBackground = Color(0xFFF2F1FF),
-    surface = Color(0xFF101320), onSurface = Color(0xFFF2F1FF),
-    surfaceVariant = Color(0xFF1C1F34), onSurfaceVariant = Color(0xFFADB2CB),
-    outline = Color(0xFF777D9C), outlineVariant = Color(0xFF2C3048),
+    tertiary = Color(0xFF7DD3FC), onTertiary = Color(0xFF082F49),
+    background = Color(0xFF030712), onBackground = Color(0xFFEAF3FF),
+    surface = Color(0xFF0A1220), onSurface = Color(0xFFEAF3FF),
+    surfaceVariant = Color(0xFF12263F), onSurfaceVariant = Color(0xFF9DB4D4),
+    outline = Color(0xFF3D5A80), outlineVariant = Color(0xFF1E344D),
     error = Color(0xFFFFA9B8), onError = Color(0xFF4D0E1D),
     errorContainer = Color(0xFF391724), onErrorContainer = Color(0xFFFFD9E0),
 )
 private val daylight = lightColorScheme(
-    primary = Color(0xFF4F36AA), onPrimary = Color.White,
-    primaryContainer = Color(0xFFE8DFFF), onPrimaryContainer = Color(0xFF2A185F),
-    secondary = Color(0xFF244F88), onSecondary = Color.White,
-    tertiary = Color(0xFF12645C), onTertiary = Color.White,
-    background = Color(0xFFF4F5FC), onBackground = Color(0xFF16182E),
-    surface = Color(0xFFFEFDFF), onSurface = Color(0xFF16182E),
-    surfaceVariant = Color(0xFFECEAF7), onSurfaceVariant = Color(0xFF525773),
-    outline = Color(0xFF777B98), outlineVariant = Color(0xFFD8D9EA),
+    primary = Color(0xFF1D4ED8), onPrimary = Color.White,
+    primaryContainer = Color(0xFFDBEAFE), onPrimaryContainer = Color(0xFF172554),
+    secondary = Color(0xFF0284C7), onSecondary = Color.White,
+    tertiary = Color(0xFF0369A1), onTertiary = Color.White,
+    background = Color(0xFFEEF4FE), onBackground = Color(0xFF020617),
+    surface = Color(0xFFFFFFFF), onSurface = Color(0xFF020617),
+    surfaceVariant = Color(0xFFDBEAFE), onSurfaceVariant = Color(0xFF3D5170),
+    outline = Color(0xFF64748B), outlineVariant = Color(0xFFB9CCE8),
     error = Color(0xFFA62547), onError = Color.White,
     errorContainer = Color(0xFFFFE0E7), onErrorContainer = Color(0xFF65132A),
 )
-private val nightInk = VoiceColors(true, Color(0xFF111424), Color(0xFF2A2E46), Color(0xFF17172D), Color(0xFF0B0D1B),
+private val nightInk = VoiceColors(true, Color(0xFF0A1526), Color(0xFF1E3A5F), Color(0xFF0B1E3C), Color(0xFF020617),
     Color(0xFF9AE6FF), Color(0xFF91EAC2), Color(0xFFFFCD91))
-private val dayInk = VoiceColors(false, Color(0xFFFAFAFF), Color(0xFFD9D9ED), Color(0xFFE5E1FE), Color(0xFFF9FAFF),
+private val dayInk = VoiceColors(false, Color(0xFFF8FBFF), Color(0xFFC3D4EE), Color(0xFFBFDBFE), Color(0xFFEFF6FF),
     Color(0xFF165C81), Color(0xFF1F7058), Color(0xFF7D4C0D))
 internal val LocalVoiceColors = staticCompositionLocalOf { nightInk }
 

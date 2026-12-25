@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "VOICE OS"
+rootProject.name = "Fares Blur"
 include(":app", ":core")

@@ -8,7 +8,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
     plugins: [react(), {
-      name: 'voice-os-server-voice',
+      name: 'fares-blur-server-voice',
       configureServer(server) {
         server.middlewares.use(createGroqApi({
           apiKey: process.env.GROQ_API_KEY ?? env.GROQ_API_KEY,
@@ -22,7 +22,7 @@ export default defineConfig(({ mode }) => {
         }));
       },
     }],
-    envPrefix: 'VOICE_PUBLIC_',
+    envPrefix: ['FARES_BLUR_PUBLIC_', 'VOICE_PUBLIC_'],
     server: { host: '0.0.0.0', port: 5173, strictPort: true, allowedHosts: ['.e2b.app'] },
   };
 });

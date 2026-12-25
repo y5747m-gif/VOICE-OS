@@ -17,6 +17,7 @@ import { useGroqSpeechInput, useSpeechInput, useVoicePlayer } from './voice.js';
 import { MobilePanel, mobileCopy, useInstallation, usePublishedApk } from './mobile.jsx';
 import { deepLinkFor, detectNativeApp, isAndroidDevice, openWebsite, planAutoLaunch } from './app-bridge.mjs';
 import wave from './assets/silk-wave.jpg';
+import logo from './assets/fares-blur-logo.jpg';
 import './style.css';
 
 const icons = { youtube: Youtube, whatsapp: MessageCircle, maps: MapPin, spotify: Music2, instagram: Instagram, facebook: Facebook };
@@ -26,43 +27,14 @@ const getPage = () => pages.find((entry) => `#${entry.id}` === window.location.h
 
 function readPref(key, valid, fallback) {
   try {
-    const value = localStorage.getItem(`voiceos:${key}`);
+    const value = localStorage.getItem(`faresblur:${key}`) ?? localStorage.getItem(`voiceos:${key}`);
     return valid.includes(value) ? value : fallback;
   } catch { return fallback; }
 }
-function writePref(key, value) { try { localStorage.setItem(`voiceos:${key}`, value); } catch { /* browser storage is optional */ } }
+function writePref(key, value) { try { localStorage.setItem(`faresblur:${key}`, value); } catch { /* browser storage is optional */ } }
 
-function Crystal({ className = '' }) {
-  const id = useId();
-  return (
-    <svg className={`crystal ${className}`} viewBox="0 0 100 100" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id={`${id}-base`} x1="18" y1="16" x2="88" y2="94" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#f6c7fa" /><stop offset=".42" stopColor="#c17aeb" /><stop offset="1" stopColor="#7547d2" />
-        </linearGradient>
-        <linearGradient id={`${id}-top`} x1="10" y1="9" x2="80" y2="82" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#fff0ff" /><stop offset=".51" stopColor="#d685eb" /><stop offset="1" stopColor="#995cd5" />
-        </linearGradient>
-        <radialGradient id={`${id}-face`} cx="0" cy="0" r="1" gradientTransform="translate(49 44) rotate(88) scale(49)">
-          <stop stopColor="#fff8ff" /><stop offset=".37" stopColor="#e8b5fb" /><stop offset="1" stopColor="#a164df" />
-        </radialGradient>
-        <linearGradient id={`${id}-edge`} x1="17" y1="28" x2="71" y2="93" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#f1adea" /><stop offset="1" stopColor="#764cdc" />
-        </linearGradient>
-      </defs>
-      <path d="M41 6 76 17 92 45 81 76 53 92 21 83 7 53 17 24Z" fill={`url(#${id}-base)`} />
-      <path d="m41 6 35 11-12 14-29-7L17 24z" fill={`url(#${id}-top)`} />
-      <path d="m76 17 16 28-19 7-9-21z" fill="#a66de5" />
-      <path d="m92 45-11 31-21-7 13-17z" fill="#8e61dc" />
-      <path d="m81 76-28 16-8-19 15-4z" fill="#7449cf" />
-      <path d="m53 92-32-9 10-18 14 8z" fill="#9b64e3" />
-      <path d="M21 83 7 53l22-8 2 20z" fill={`url(#${id}-edge)`} />
-      <path d="m7 53 10-29 18 0-6 21z" fill="#e4a0e9" />
-      <path d="m35 24 29 7 9 21-13 17-15 4-14-8-2-20z" fill={`url(#${id}-face)`} />
-      <path d="m35 24 29 7m-29-7-6 21m44 7-13 17M41 6l35 11" stroke="#fff" strokeOpacity=".38" strokeWidth=".95" />
-      <path d="m30 44 15-14 13 4-9 17-13 7z" fill="white" opacity=".19" />
-    </svg>
-  );
+function LogoMark({ className = '' }) {
+  return <img className={`crystal ${className}`} src={logo} alt="" aria-hidden="true" />;
 }
 
 function AppIcon({ id }) {
@@ -74,8 +46,8 @@ function Topbar({ t, language, page, navigate, toggleLanguage, settings }) {
   return (
     <header className="topbar glass">
       <button className="brand" onClick={() => navigate('home')} type="button" aria-label={`Fares Blur · ${t.home}`}>
-        <span className="brand-logo" aria-hidden="true"><AudioLines size={25} strokeWidth={2} /></span>
-        <span className="brand-title"><strong lang="en" dir="ltr">VOICE<span> OS</span></strong><small>{t.nameLine}</small></span>
+        <span className="brand-logo" aria-hidden="true"><img src={logo} alt="" /></span>
+        <span className="brand-title"><strong lang="en" dir="ltr">FARES<span> BLUR</span></strong><small>{t.nameLine}</small></span>
       </button>
       <nav className="navigation" aria-label={language === 'ar' ? 'القائمة الرئيسية' : 'Main navigation'}>
         {pages.map(({ id, icon: Icon }) => (
@@ -130,7 +102,7 @@ function VoiceConsole({ t, state, mic, micPress, stop, draft, onDraft, send, inp
         <div className="wave-art" aria-hidden="true"><img src={wave} alt="" fetchPriority="high" /></div>
         <span className="stage-star star-a" aria-hidden="true">✦</span><span className="stage-star star-b" aria-hidden="true">✦</span>
         <div className="stage-copy">
-          <div className="crystal-bay"><i aria-hidden="true" /><Crystal /><span className="little-flare" aria-hidden="true">✧</span></div>
+          <div className="crystal-bay"><i aria-hidden="true" /><LogoMark /><span className="little-flare" aria-hidden="true">✧</span></div>
           <h2>{stageCopy[state]}</h2>
           <p>{listening ? t.hintListening : captured ? t.hintCaptured : thinking ? '' : t.hint}</p>
         </div>
@@ -211,7 +183,7 @@ function QuickPanel({ t, language, launch, navigate }) {
   return (
     <section className="quick-card glass" aria-labelledby="quick-title">
       <div className="side-heading">
-        <span className="mini-tile blush" aria-hidden="true"><Zap size={18} strokeWidth={1.9} /></span>
+        <span className="mini-tile sky" aria-hidden="true"><Zap size={18} strokeWidth={1.9} /></span>
         <div><h2 id="quick-title">{t.quick}</h2><p>{t.quickDetail}</p></div>
       </div>
       <div className="shortcut-list">
@@ -235,7 +207,7 @@ function VoiceProfile({ t, language, configuration, settings }) {
         <a className="icon-button source-link" href={VOICE.url} target="_blank" rel="noreferrer" title={t.source} aria-label={t.source}><ArrowUpRight size={17} aria-hidden="true" /></a>
       </div>
       <div className="voice-identity">
-        <span className="gem-avatar"><Crystal /></span>
+        <span className="gem-avatar"><LogoMark /></span>
         <div><strong>{language === 'ar' ? VOICE.asArabic : VOICE.name}</strong><small>{t.arabicVoice}</small></div>
       </div>
       <div className="voice-profile-foot">
@@ -251,7 +223,7 @@ function Recent({ t, language, entries, navigate }) {
   const action = entry && actionById(entry.actionId);
   return (
     <section className="recent glass" aria-labelledby="recent-title">
-      <span className="mini-tile lilac" aria-hidden="true"><Clock3 size={20} strokeWidth={1.75} /></span>
+      <span className="mini-tile deep" aria-hidden="true"><Clock3 size={20} strokeWidth={1.75} /></span>
       <div className="recent-copy">
         <h2 id="recent-title">{t.activity}</h2>
         {entry ? <p>{action?.name[language]} · {entry.code === 'opened' ? t.opened : t.error}</p> : <p>{t.noRecentDetail}</p>}
@@ -301,7 +273,7 @@ function Modal({ title, icon: Icon, onClose, t, children }) {
     <dialog ref={ref} className="modal" aria-labelledby={id} onCancel={(event) => { event.preventDefault(); onClose(); }}
       onClick={(event) => { if (event.target === ref.current) onClose(); }}>
       <div className="modal-inner">
-        <div className="modal-heading"><span className="mini-tile lilac" aria-hidden="true"><Icon size={20} strokeWidth={1.8} /></span><h2 id={id}>{title}</h2>
+        <div className="modal-heading"><span className="mini-tile deep" aria-hidden="true"><Icon size={20} strokeWidth={1.8} /></span><h2 id={id}>{title}</h2>
           <button type="button" className="icon-button close-button" onClick={onClose} aria-label={t.close}><X size={20} aria-hidden="true" /></button></div>
         {children}
       </div>
@@ -638,7 +610,7 @@ function App() {
 
   return (
     <>
-      <div className="ambient" aria-hidden="true"><i className="sphere sphere-pink" /><i className="sphere sphere-lilac" /><i className="sphere sphere-pearl" /><i className="sphere sphere-tiny" /></div>
+      <div className="ambient" aria-hidden="true"><i className="sphere sphere-sky" /><i className="sphere sphere-navy" /><i className="sphere sphere-ice" /><i className="sphere sphere-mini" /></div>
       <div className="shell">
         <Topbar t={t} language={language} page={page} navigate={navigate} toggleLanguage={changeLanguage} settings={settings} />
         <main>
