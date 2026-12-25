@@ -79,7 +79,10 @@ class DnsPacketTest {
         assertEquals(2, ((response[6].toInt() and 0xFF) shl 8) or (response[7].toInt() and 0xFF))
         val text = String(response, Charsets.ISO_8859_1)
         assertTrue(text.contains("forcesafesearch"))
-        assertTrue(response.takeLast(4).toByteArray().contentEquals(byteArrayOf(216.toByte(), 239.toByte(), 38, 120)))
+        assertTrue(
+            response.takeLast(4).toByteArray()
+                .contentEquals(byteArrayOf(216.toByte(), 239.toByte(), 38, 120)),
+        )
     }
 
     @Test
@@ -92,7 +95,7 @@ class DnsPacketTest {
     fun `udp datagram round trip swaps addresses and ports`() {
         val payload = byteArrayOf(1, 2, 3, 4)
         val request = IpPacket.UdpDatagram(
-            sourceAddress = byteArrayOf(10, 111, 222, 1),
+            sourceAddress = byteArrayOf(10, 111, 222.toByte(), 1),
             destAddress = byteArrayOf(1, 1, 1, 1),
             sourcePort = 40000,
             destPort = 53,
