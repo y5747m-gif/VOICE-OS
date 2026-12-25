@@ -3,6 +3,7 @@ package ai.faresblur
 import android.app.Activity
 import android.content.Intent
 import android.media.projection.MediaProjectionManager
+import android.net.VpnService
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -11,7 +12,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import ai.faresblur.shield.ProtectionManager
 import ai.faresblur.shield.ScreenBlurService
-import ai.faresblur.shield.ShieldVpnService
 import ai.faresblur.ui.FaresBlurRoot
 
 /**
@@ -51,7 +51,7 @@ class MainActivity : ComponentActivity() {
 
     /** VPN consent is asked through the system dialog; a granted VPN starts immediately. */
     private fun requestVpnConsent() {
-        val intent = ShieldVpnService.prepare(this)
+        val intent = VpnService.prepare(this)
         if (intent == null) {
             ProtectionManager.store(this).update { it.copy(masterEnabled = true) }
             ProtectionManager.startVpn(this)

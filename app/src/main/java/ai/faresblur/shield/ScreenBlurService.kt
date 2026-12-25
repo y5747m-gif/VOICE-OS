@@ -69,11 +69,12 @@ class ScreenBlurService : Service() {
 
         startForegroundWithNotification()
 
-        val manager = getSystemService(MediaProjectionManager::class.java) ?: run {
+        val manager = getSystemService(MediaProjectionManager::class.java)
+        if (manager == null) {
             stopSelf()
             return START_NOT_STICKY
         }
-        val mediaProjection = try {
+        val mediaProjection: MediaProjection = try {
             manager.getMediaProjection(resultCode, data)
         } catch (_: Exception) {
             stopSelf()

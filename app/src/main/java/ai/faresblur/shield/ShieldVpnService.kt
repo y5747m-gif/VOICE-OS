@@ -42,11 +42,11 @@ class ShieldVpnService : VpnService() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (running) return START_STICKY
-        if (prepare(this) != null) { // User consent is required and has not been granted.
+        if (VpnService.prepare(this) != null) { // User consent is required and has not been granted.
             stopSelf()
             return START_NOT_STICKY
         }
-        val builder = Builder()
+        val builder = VpnService.Builder()
             .setSession("Fares Blur")
             .setMtu(1500)
         DNS_SERVERS.forEach { builder.addRoute(it, 32) }
