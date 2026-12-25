@@ -1,0 +1,56 @@
+# ============================================================================
+# FARES BLUR — bundled seed blocklist
+# ============================================================================
+# This is a SMALL, curated seed so that domain filtering does something real on a
+# fresh install. It is deliberately not a complete adult-domain list: shipping a
+# multi-hundred-thousand entry list inside the APK would bloat the app and go stale.
+#
+# To ship a full list:
+#   * build time:  run tools/fetch_blocklist.sh  (writes app/src/main/assets/blocklist/seed_blocklist.txt)
+#   * run time:    fetch a list from Settings -> Web -> Update blocklist, which validates
+#                  and caches it in filesDir/blocklist_cache.txt
+#
+# Format: one domain per line, or hosts format ("0.0.0.0 domain"). `#` starts a comment.
+# An entry blocks the domain itself and every sub-domain of it.
+# ============================================================================
+
+# --- well-known adult networks (blocked as domains, no paths) ---
+pornhub.com
+xvideos.com
+xnxx.com
+xhamster.com
+redtube.com
+youporn.com
+tube8.com
+spankbang.com
+beeg.com
+brazzers.com
+livejasmin.com
+chaturbate.com
+stripchat.com
+bongacams.com
+cam4.com
+onlyfans.com
+fansly.com
+manyvids.com
+clips4sale.com
+hqporner.com
+eporner.com
+txxx.com
+tnaflix.com
+motherless.com
+heavy-r.com
+literotica.com
+nhentai.net
+e-hentai.org
+hanime.tv
+rule34.xxx
+gelbooru.com
+danbooru.donmai.us
+sankakucomplex.com
+imagefap.com
+erome.com
+sex.com
+adultfriendfinder.com
+ashleymadison.com
+seeking.com

@@ -1,0 +1,128 @@
+name: Android build
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Fails fast, without an Android SDK, on the resource problems that break Compose builds:
+      # missing string/drawable references, AR/EN key drift, placeholder mismatches.
+      - name: Static resource checks
+        run: python3 tools/check_resources.py
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Unit tests (pure JVM, no emulator)
+        run: |
+          set -o pipefail
+          gradle :app:testDebugUnitTest --no-daemon --console=plain --stacktrace 2>&1 | tee build-test.log
+
+      # Compiler output is turned into annotations, which are readable through the Checks API
+      # even when the raw job log is not (see tools/ci_report_errors.sh).
+      - name: Report build errors as annotations
+        if: failure()
+        run: bash tools/ci_report_errors.sh build-test.log
+
+      - name: Assemble debug APK
+        if: always()
+        run: |
+          set -o pipefail
+          gradle :app:assembleDebug --no-daemon --console=plain --stacktrace 2>&1 | tee build-assemble.log
+
+      - name: Report assemble errors as annotations
+        if: failure()
+        run: bash tools/ci_report_errors.sh build-assemble.log
+
+      - name: Bundle release AAB (unsigned unless keystore.properties exists)
+        if: always()
+        run: |
+          set -o pipefail
+          gradle :app:bundleRelease --no-daemon --console=plain --stacktrace 2>&1 | tee build-bundle.log
+
+      - name: Report bundle errors as annotations
+        if: failure()
+        run: bash tools/ci_report_errors.sh build-bundle.log
+
+      - name: List build outputs
+        if: always()
+        run: |
+          echo "APK:"
+          find app/build/outputs/apk -name '*.apk' -printf '%p %s bytes\n' || true
+          echo "AAB:"
+          find app/build/outputs/bundle -name '*.aab' -printf '%p %s bytes\n' || true
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-report
+          path: app/build/reports/tests/testDebugUnitTest
+          if-no-files-found: warn
+
+      - name: Upload debug APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: faresblur-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: warn
+
+      - name: Upload release AAB
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: faresblur-release-aab
+          path: app/build/outputs/bundle/release/*.aab
+          if-no-files-found: warn
+
+      # A PR comment is the only failure channel that is reliably readable from outside Actions.
+      - name: Post failure report to PR
+        if: failure() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash tools/ci_post_failure.sh "${{ github.event.pull_request.number }}"
+
+      # Advisory: lint findings are published but must never block the installable artifact.
+      - name: Lint (advisory)
+        if: always()
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          gradle :app:lintDebug --no-daemon --console=plain --stacktrace 2>&1 | tee build-lint.log
+
+      - name: Post lint findings to PR
+        if: always() && github.event_name == 'pull_request'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash tools/ci_report_lint.sh "${{ github.event.pull_request.number }}" build-lint.log
+
+      - name: Upload lint report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-report
+          path: app/build/reports/lint-results-debug.html
+          if-no-files-found: warn

@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">فارس بلور</string>
+    <string name="app_slogan">احمِ عينيك. تحكّم في ما تراه.</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">الرئيسية</string>
+    <string name="nav_social">التطبيقات</string>
+    <string name="nav_ai">محرك الذكاء</string>
+    <string name="nav_web">الويب والبحث</string>
+    <string name="nav_history">السجل</string>
+    <string name="nav_privacy">الخصوصية</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- Common -->
+    <string name="common_ok">موافق</string>
+    <string name="common_cancel">إلغاء</string>
+    <string name="common_back">رجوع</string>
+    <string name="common_continue">متابعة</string>
+    <string name="common_skip">تخطي</string>
+    <string name="common_done">تم</string>
+    <string name="common_enable">تشغيل</string>
+    <string name="common_disable">إيقاف</string>
+    <string name="common_enabled">مُفعّل</string>
+    <string name="common_disabled">معطّل</string>
+    <string name="common_on">مفتوح</string>
+    <string name="common_off">مغلق</string>
+    <string name="common_apply">تطبيق</string>
+    <string name="common_reset">استعادة</string>
+    <string name="common_delete">حذف</string>
+    <string name="common_clear">تفريغ</string>
+    <string name="common_close">إغلاق</string>
+    <string name="common_unknown">غير معروف</string>
+    <string name="common_loading">جارٍ التحميل…</string>
+    <string name="common_not_available">غير متاح</string>
+    <string name="common_permission_required">إذن مطلوب</string>
+    <string name="common_open_settings">فتح الإعدادات</string>
+    <string name="common_granted">ممنوح</string>
+    <string name="common_not_granted">غير ممنوح</string>
+    <string name="common_add">إضافة</string>
+    <string name="common_remove">إزالة</string>
+    <string name="common_yes">نعم</string>
+    <string name="common_no">لا</string>
+    <string name="common_minutes_ago">قبل %1$d دقيقة</string>
+    <string name="common_hours_ago">قبل %1$d ساعة</string>
+    <string name="common_days_ago">قبل %1$d يوم</string>
+
+    <!-- Support levels -->
+    <string name="support_full">كامل</string>
+    <string name="support_partial">جزئي</string>
+    <string name="support_none">غير مدعوم</string>
+    <string name="support_unverified">غير مُتحقَّق</string>
+
+    <!-- Service health -->
+    <string name="health_healthy">سليم</string>
+    <string name="health_degraded">متعثّر</string>
+    <string name="health_stopped">متوقف</string>
+    <string name="health_permission_missing">صلاحية مفقودة</string>
+    <string name="health_error">خطأ</string>
+
+    <!-- Content categories -->
+    <string name="category_safe">آمن</string>
+    <string name="category_suggestive">مثير</string>
+    <string name="category_partial_nudity">عُري جزئي</string>
+    <string name="category_explicit_nudity">عُري صريح</string>
+    <string name="category_sexual_content">محتوى جنسي</string>
+
+    <!-- Splash -->
+    <string name="splash_initialising">جارٍ تهيئة محرك الحماية</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title_1">حماية تعمل أثناء تصفّحك</string>
+    <string name="onboarding_body_1">يحلّل «فارس بلور» ما يظهر على شاشتك على الجهاز نفسه، ويغطي الصور الصريحة قبل أن تصل إلى عينيك — داخل التطبيقات الاجتماعية ومشغّلات الفيديو والمتصفحات المدعومة.</string>
+    <string name="onboarding_title_2">ذكاء اصطناعي على الجهاز. لا رفع لأي بيانات.</string>
+    <string name="onboarding_body_2">تُحلَّل الإطارات محليًا بواسطة FARES VISION AI، وتُحذف لقطات الشاشة فورًا بعد التحليل. لا تخرج أي صورة من هاتفك، ولا تُخزَّن أي صورة صريحة مطلقًا.</string>
+    <string name="onboarding_title_3">صراحة كاملة عن الحدود</string>
+    <string name="onboarding_body_3">أندرويد لا يسمح لأي تطبيق بقراءة شاشة كل التطبيقات الأخرى. يعرض «فارس بلور» مستوى التوافق الحقيقي لكل تطبيق، ويطلب موافقتك الصريحة على التقاط الشاشة، ويخبرك عندما لا يمكن توفير الحماية.</string>
+    <string name="onboarding_get_started">إعداد الحماية</string>
+
+    <!-- Permission wizard -->
+    <string name="perm_wizard_title">إعداد الصلاحيات</string>
+    <string name="perm_wizard_subtitle">كل صلاحية أدناه مطلوبة لطبقة حماية محددة. لا نطلب أي شيء بصمت.</string>
+    <string name="perm_accessibility_title">خدمة إمكانية الوصول</string>
+    <string name="perm_accessibility_why">مطلوبة لمعرفة التطبيق الظاهر أمامك، ولفحص حقول البحث في المتصفح محليًا، ولرسم طبقة الحماية فوق التطبيقات الأخرى. لا يقرأ «فارس بلور» كلمات المرور أو الرسائل أو ضغطات المفاتيح.</string>
+    <string name="perm_projection_title">التقاط الشاشة (MediaProjection)</string>
+    <string name="perm_projection_why">مطلوبة لتحليل الإطارات الظاهرة بحثًا عن محتوى صريح. أنت توافق على جلسة الالتقاط من نافذة نظام، ويمكنك إلغاؤها في أي وقت، ولا يُحفظ أي إطار أو يُرفع.</string>
+    <string name="perm_vpn_title">فلترة DNS المحلية (VpnService)</string>
+    <string name="perm_vpn_why">مطلوبة لحجب النطاقات الإباحية. النفق محلي فقط: النطاقات المحجوبة تُجاب بـ NXDOMAIN، وبقية استعلامات DNS تُمرَّر إلى المزوّد. لا يتم فحص محتوى الترافيك أو تسجيله أو تمريره عبر خوادمنا.</string>
+    <string name="perm_notifications_title">الإشعارات</string>
+    <string name="perm_notifications_why">مطلوبة لإظهار إشعار الخدمة الأمامية الإلزامي، وللإبلاغ عن أحداث الحماية أو تعطّل أي خدمة.</string>
+    <string name="perm_battery_title">استثناء تحسين البطارية</string>
+    <string name="perm_battery_why">اختياري. بدونه قد يوقف أندرويد المراقبة بعد فترات خمول طويلة. الحماية لا تعيد تشغيل نفسها بصمت — ستظهر لك دائمًا إشعار عند التوقف.</string>
+    <string name="perm_finish">إنهاء الإعداد</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">الرئيسية</string>
+    <string name="dashboard_status_active">الحماية نشطة</string>
+    <string name="dashboard_status_partial">نشطة جزئيًا</string>
+    <string name="dashboard_status_inactive">الحماية متوقفة</string>
+    <string name="dashboard_status_body_active">%1$d من %2$d طبقة حماية تعمل.</string>
+    <string name="dashboard_status_body_inactive">لا توجد أي طبقة حماية تعمل. ابدأ الحماية لبدء المراقبة.</string>
+    <string name="dashboard_start">بدء الحماية</string>
+    <string name="dashboard_stop">إيقاف الحماية</string>
+    <string name="dashboard_layers">طبقات الحماية</string>
+    <string name="dashboard_layer_image">حماية الصور</string>
+    <string name="dashboard_layer_video">حماية الفيديو</string>
+    <string name="dashboard_layer_screen">مراقبة الشاشة</string>
+    <string name="dashboard_layer_web">فلترة المواقع</string>
+    <string name="dashboard_layer_search">حماية البحث</string>
+    <string name="dashboard_layer_blur">طبقة التغطية</string>
+    <string name="dashboard_engine">محرك الذكاء الاصطناعي</string>
+    <string name="dashboard_engine_tflite">نموذج TensorFlow Lite</string>
+    <string name="dashboard_engine_heuristic">محرك تقديري (لا يوجد نموذج مضمّن)</string>
+    <string name="dashboard_engine_heuristic_note">لا يوجد نموذج مدرَّب مضمَّن في هذه النسخة. المحرك التقديري على الجهاز (تحليل لون البشرة والبنية) هو النشط بثقة أقل. راجع README لإضافة نموذج.</string>
+    <string name="dashboard_engine_latency">%1$d مللي ثانية / إطار</string>
+    <string name="dashboard_recent_events">أحدث أحداث الحماية</string>
+    <string name="dashboard_no_events">لا توجد أحداث حماية مسجّلة بعد.</string>
+    <string name="dashboard_view_history">عرض السجل الكامل</string>
+    <string name="dashboard_events_today">أحداث اليوم</string>
+    <string name="dashboard_blocked_total">إجمالي الحمايات</string>
+    <string name="dashboard_foreground_app">التطبيق الحالي</string>
+    <string name="dashboard_foreground_none">لا يوجد تطبيق مراقَب</string>
+
+    <!-- Social protection -->
+    <string name="social_title">محرك حماية التطبيقات الاجتماعية</string>
+    <string name="social_subtitle">التوافق يُقاس لكل تطبيق على حدة، ولا يُفترض. اضغط أي بطاقة لمعرفة ما هو ممكن تقنيًا.</string>
+    <string name="social_installed">مثبّت</string>
+    <string name="social_not_installed">غير مثبّت</string>
+    <string name="social_capabilities">الميزات المدعومة</string>
+    <string name="social_limitations">القيود</string>
+    <string name="social_probe">تشغيل اختبار الالتقاط</string>
+    <string name="social_probe_running">الاختبار جارٍ — افتح التطبيق واعرض خلاصة صور…</string>
+    <string name="social_probe_capturable">الالتقاط يعمل: الإطارات قابلة للقراءة ويمكن لمراقبة الشاشة حماية هذا التطبيق.</string>
+    <string name="social_probe_blocked">الالتقاط محجوب: يعيد التطبيق إطارات محمية (سوداء). يمكن لـ«فارس بلور» توفير حماية على مستوى التطبيق والنطاقات فقط.</string>
+    <string name="social_probe_failed">فشل الاختبار: مراقبة الشاشة غير قيد التشغيل.</string>
+    <string name="social_app_toggle">حماية هذا التطبيق</string>
+    <string name="social_group_social">شبكات اجتماعية</string>
+    <string name="social_group_messaging">تطبيقات محادثة</string>
+    <string name="social_group_video">فيديو</string>
+    <string name="social_group_browsers">متصفحات</string>
+
+    <!-- AI settings -->
+    <string name="ai_title">FARES VISION AI</string>
+    <string name="ai_subtitle">تصنيف على الجهاز. كل تغيير يُطبّق فورًا.</string>
+    <string name="ai_sensitivity">حساسية الكشف</string>
+    <string name="ai_sensitivity_hint">الحساسية الأعلى تكشف محتوى أكثر لكنها تزيد الإنذارات الخاطئة.</string>
+    <string name="ai_threshold_suggestive">حد المحتوى المثير</string>
+    <string name="ai_threshold_explicit">حد المحتوى الصريح</string>
+    <string name="ai_threshold_hint">الثقة الأعلى من هذه القيمة تُشغّل الحماية: %1$d%%</string>
+    <string name="ai_blur_intensity">شدة التغطية</string>
+    <string name="ai_blur_intensity_low">خفيفة</string>
+    <string name="ai_blur_intensity_medium">متوسطة</string>
+    <string name="ai_blur_intensity_high">قوية</string>
+    <string name="ai_uncertain_behavior">سلوك المحتوى غير المؤكد</string>
+    <string name="ai_uncertain_blur">تغطية مؤقتة</string>
+    <string name="ai_uncertain_allow">السماح حتى التأكيد</string>
+    <string name="ai_uncertain_block">الحجب حتى التأكيد</string>
+    <string name="ai_image_section">كشف الصور</string>
+    <string name="ai_video_section">كشف الفيديو</string>
+    <string name="ai_frame_interval">فاصل أخذ الإطارات</string>
+    <string name="ai_frame_interval_hint">%1$d مللي ثانية بين الإطارات المحلَّلة (تتكيّف مع الحرارة والبطارية).</string>
+    <string name="ai_battery_guard">تقييد حسب البطارية</string>
+    <string name="ai_thermal_guard">تقييد حسب الحرارة</string>
+    <string name="ai_model_section">النموذج</string>
+    <string name="ai_model_active">المحرك النشط</string>
+    <string name="ai_model_input">حجم الإدخال</string>
+    <string name="ai_calibration">اختبار المعايرة</string>
+    <string name="ai_calibration_body">تشغيل اختبار ذاتي بإطارات صناعية يتحقق من خط التحليل كاملًا دون استخدام أي محتوى حقيقي.</string>
+    <string name="ai_calibration_run">تشغيل الاختبار</string>
+    <string name="ai_calibration_result">الاختبار الذاتي: %1$s (%2$d مللي ثانية)</string>
+    <string name="ai_calibration_pass">نجح</string>
+    <string name="ai_calibration_fail">فشل</string>
+
+    <!-- Website protection -->
+    <string name="web_title">FARES SAFE WEB</string>
+    <string name="web_subtitle">فلترة النطاقات عبر نفق DNS محلي، مع تصنيف بحث عربي وإنجليزي.</string>
+    <string name="web_adult_blocking">حجب النطاقات الإباحية</string>
+    <string name="web_domain_filter">حالة فلترة النطاقات</string>
+    <string name="web_vpn_active">فلتر DNS المحلي يعمل</string>
+    <string name="web_vpn_inactive">فلتر DNS المحلي متوقف — لا يتم حجب أي نطاق</string>
+    <string name="web_blocklist_size">%1$d نطاق في القائمة</string>
+    <string name="web_last_update">آخر تحديث للقائمة: %1$s</string>
+    <string name="web_never_updated">أبدًا</string>
+    <string name="web_update_now">تحديث القائمة</string>
+    <string name="web_updating">جارٍ التحديث…</string>
+    <string name="web_custom_blocklist">نطاقات محجوبة يدويًا</string>
+    <string name="web_add_domain">إضافة نطاق</string>
+    <string name="web_domain_hint">example.com</string>
+    <string name="web_invalid_domain">أدخل نطاقًا صحيحًا مثل example.com</string>
+    <string name="web_no_custom">لا توجد نطاقات مخصّصة.</string>
+    <string name="web_safesearch">فرض البحث الآمن</string>
+    <string name="web_safesearch_hint">يفرض البحث الآمن عبر DNS على جوجل/بينج/يوتيوب حيث يدعمه المزوّد، وإلا يبقى حجب النطاقات فقط.</string>
+    <string name="web_search_protection">حماية استعلامات البحث</string>
+    <string name="web_search_hint">تُصنَّف كلمات البحث المكتوبة في المتصفحات المدعومة محليًا، ولا تُخزَّن أبدًا.</string>
+    <string name="web_dns_note">الحدود: حجب DNS لا يمنع محتوى يُقدَّم من نطاقات مسموحة، أو من متصفحات داخلية، أو عبر DNS مشفّر (Private DNS / DoH). أوقف Private DNS لتغطية كاملة.</string>
+    <string name="web_blocked_page_title">محجوب بواسطة فارس بلور</string>
+    <string name="web_blocked_page_body">هذا النطاق موجود في قائمة الحماية.</string>
+    <string name="web_private_dns_warning">يبدو أن Private DNS مُفعّل. فلترة النطاقات لا تستطيع اعتراض DNS المشفّر.</string>
+
+    <!-- History -->
+    <string name="history_title">سجل الحماية</string>
+    <string name="history_subtitle">عدّادات مجمّعة تحفظ الخصوصية. لا تُخزَّن أي صور أو إطارات أو نصوص بحث.</string>
+    <string name="history_total">إجمالي الأحداث</string>
+    <string name="history_images">أحداث الصور</string>
+    <string name="history_videos">أحداث الفيديو</string>
+    <string name="history_web">حجب مواقع</string>
+    <string name="history_search">أحداث البحث</string>
+    <string name="history_recent">أحدث الأحداث</string>
+    <string name="history_empty">لا يوجد شيء مسجّل بعد.</string>
+    <string name="history_clear">تفريغ السجل</string>
+    <string name="history_cleared">تم تفريغ السجل</string>
+    <string name="history_retention">مدة الاحتفاظ</string>
+    <string name="history_retention_value">%1$d يوم</string>
+    <string name="history_privacy_note">يحتوي كل حدث على: الوقت، الوحدة، التصنيف، نطاق الثقة، وحزمة التطبيق. لا شيء غير ذلك.</string>
+    <string name="history_confidence">الثقة %1$d%%</string>
+
+    <!-- Privacy center -->
+    <string name="privacy_title">مركز الخصوصية</string>
+    <string name="privacy_local">معالجة على الجهاز بنسبة 100%</string>
+    <string name="privacy_local_body">يجري التحليل على هاتفك. تبقى الإطارات في الذاكرة مدة التحليل فقط ثم تُحذف.</string>
+    <string name="privacy_no_upload">لا رفع افتراضيًا</string>
+    <string name="privacy_no_upload_body">لا يرفع «فارس بلور» لقطات شاشة أو إطارات أو استعلامات بحث. الطلب الشبكي الوحيد هو تنزيل قائمة الحجب الاختياري.</string>
+    <string name="privacy_no_storage">لا تخزين لمحتوى صريح</string>
+    <string name="privacy_no_storage_body">لا تُكتب الصور المكتشفة على القرص أو الذاكرة المؤقتة أو السجل. تُسجَّل العدّادات والتصنيفات فقط.</string>
+    <string name="privacy_permissions">الصلاحيات المستخدمة</string>
+    <string name="privacy_data">ما يُخزَّن على هذا الجهاز</string>
+    <string name="privacy_data_body">الإعدادات (مشفّرة بمفتاح من Android Keystore)، وعدّادات الحماية، والنطاقات المخصّصة، ونتائج اختبار توافق التطبيقات.</string>
+    <string name="privacy_delete">حذف كل البيانات المحلية</string>
+    <string name="privacy_delete_confirm">سيؤدي هذا إلى حذف السجل والنطاقات المخصّصة والإعدادات، وستتوقف الحماية.</string>
+    <string name="privacy_policy">سياسة الخصوصية</string>
+    <string name="privacy_no_sale">لا تحليلات، لا تتبّع، لا بيع بيانات.</string>
+    <string name="privacy_keystore">تشفير الإعدادات</string>
+    <string name="privacy_keystore_value">AES-256-GCM بمفتاح في Android Keystore</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_language_system">افتراضي النظام</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_ar">العربية</string>
+    <string name="settings_theme">المظهر</string>
+    <string name="settings_theme_dark">داكن AMOLED (افتراضي)</string>
+    <string name="settings_notifications">الإشعارات</string>
+    <string name="settings_notify_events">إشعار عند أحداث الحماية</string>
+    <string name="settings_notify_failures">إشعار عند تعطّل خدمة</string>
+    <string name="settings_protection">الحماية</string>
+    <string name="settings_diagnostics">التشخيص</string>
+    <string name="settings_run_diagnostics">تشغيل تشخيص الخدمات</string>
+    <string name="settings_diagnostics_body">يتحقق من كل خدمة وصلاحية وخط التحليل، ثم يعرض نتائج حقيقية.</string>
+    <string name="settings_about">حول التطبيق</string>
+    <string name="settings_version">الإصدار %1$s (%2$d)</string>
+    <string name="settings_device_tier">فئة الجهاز: %1$s</string>
+    <string name="settings_battery_opt">تحسين البطارية</string>
+    <string name="settings_battery_opt_on">مستثنى (موصى به)</string>
+    <string name="settings_battery_opt_off">مقيّد من النظام</string>
+    <string name="settings_reset_onboarding">إعادة عرض التقديم</string>
+    <string name="settings_disclaimer">«فارس بلور» مرشّح محتوى وليس ضمانًا. لا يمكنه حماية محتوى يخفيه أندرويد أو التطبيق نفسه عن التقاط الشاشة، وقد يفوّت محتوى أو يصنّف محتوى آمنًا بالخطأ. راقب الأطفال مباشرة دائمًا.</string>
+    <string name="settings_policy_note">Google Play: يجب الإفصاح عن استخدام إمكانية الوصول وVPN وتبريره. راجع docs/PLAY_POLICY.md.</string>
+
+    <!-- Blur / shield -->
+    <string name="shield_title">المحتوى مخفي</string>
+    <string name="shield_body">تم كشف محتوى صريح في %1$s.</string>
+    <string name="shield_reveal">إظهار لمدة 10 ثوانٍ</string>
+    <string name="shield_blocked_page">محجوب بواسطة فارس بلور</string>
+    <string name="shield_search_warning">يبدو هذا البحث غير آمن</string>
+    <string name="shield_search_body">صنّف «فارس بلور» هذا الاستعلام كغير آمن. فعّل البحث الآمن أو غيّر كلماتك.</string>
+    <string name="shield_dismiss">إغلاق</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_service">خدمة الحماية</string>
+    <string name="notif_channel_service_desc">إشعار مستمر مطلوب أثناء تشغيل مراقبة الشاشة.</string>
+    <string name="notif_channel_events">أحداث الحماية</string>
+    <string name="notif_channel_events_desc">تنبيهات عند إخفاء أو حجب محتوى.</string>
+    <string name="notif_service_title">حماية فارس بلور نشطة</string>
+    <string name="notif_service_text">تتم مراقبة %1$s • %2$d حدث اليوم</string>
+    <string name="notif_service_text_idle">بانتظار تطبيق مراقَب</string>
+    <string name="notif_stopped_title">توقفت الحماية</string>
+    <string name="notif_stopped_text">توقفت إحدى طبقات الحماية بشكل غير متوقع. اضغط للمراجعة.</string>
+    <string name="notif_event_title">تم إخفاء محتوى</string>
+    <string name="notif_event_text">%1$s — %2$s</string>
+
+    <!-- Accessibility service description (shown by Android) -->
+    <string name="accessibility_service_label">حماية فارس بلور</string>
+    <string name="accessibility_service_description">يكتشف التطبيق الظاهر أمامك، ويفحص حقول البحث في المتصفح محليًا، ويرسم طبقة الحماية فوق المحتوى الصريح. لا يجمع «فارس بلور» كلمات المرور أو الرسائل أو ضغطات المفاتيح، ولا يرفع محتوى الشاشة أبدًا.</string>
+
+    <!-- Diagnostics results -->
+    <string name="diag_accessibility">خدمة إمكانية الوصول</string>
+    <string name="diag_projection">جلسة التقاط الشاشة</string>
+    <string name="diag_vpn">فلتر DNS</string>
+    <string name="diag_engine">محرك الرؤية</string>
+    <string name="diag_database">قاعدة بيانات الأحداث</string>
+    <string name="diag_overlay">مسار طبقة التغطية</string>
+    <string name="diag_notifications">الإشعارات</string>
+
+    <!-- Module labels -->
+    <string name="module_image">كشف الصور</string>
+    <string name="module_video">كشف الفيديو</string>
+    <string name="module_screen">مراقبة الشاشة</string>
+    <string name="module_web">فلترة المواقع</string>
+    <string name="module_search">حماية البحث</string>
+    <string name="module_blur">طبقة التغطية</string>
+    <string name="module_ai">تصنيف الذكاء الاصطناعي</string>
+
+    <!-- Capability labels -->
+    <string name="cap_screen_frames">تحليل إطارات الشاشة</string>
+    <string name="cap_video_frames">أخذ إطارات الفيديو</string>
+    <string name="cap_full_cover">تغطية كامل الشاشة</string>
+    <string name="cap_region_cover">تغطية منطقة محددة</string>
+    <string name="cap_search_fields">فحص حقول البحث</string>
+    <string name="cap_domain_block">حجب النطاقات</string>
+
+    <!-- Limitation labels -->
+    <string name="limit_flag_secure">قد تحجب بعض الشاشات الالتقاط (FLAG_SECURE)</string>
+    <string name="limit_no_dom">لا وصول للصفحة أو الرابط — بكسلات فقط</string>
+    <string name="limit_drm">قد يظهر فيديو DRM أسود في الالتقاط</string>
+    <string name="limit_in_app_browser">يستخدم متصفحًا داخليًا</string>
+    <string name="limit_pixels_only">فلترة DNS لا ترى داخل التطبيق</string>
+    <string name="limit_probe">يحتاج اختبار التقاط على الجهاز للتأكيد</string>
+
+    <!-- Misc -->
+    <string name="reason_label">السبب: %1$s</string>
+    <string name="detail_label">%1$s</string>
+    <string name="social_no_installed">لم يُعثر على أي من التطبيقات المذكورة على هذا الجهاز.</string>
+    <string name="social_installed_count">تم العثور على %1$d من %2$d تطبيقًا</string>
+    <string name="dashboard_frames">الإطارات المحلَّلة: %1$d</string>
+    <string name="dashboard_throttled">تم تقليل أخذ الإطارات: %1$s</string>
+    <string name="web_private_dns_on">Private DNS مُفعّل — DNS المشفّر يتجاوز الفلترة.</string>
+    <string name="web_open_private_dns">فتح إعدادات Private DNS</string>
+    <string name="privacy_probes">اختبارات التقاط التطبيقات المحفوظة</string>
+    <string name="privacy_no_data">لا يوجد شيء محفوظ بعد</string>
+    <string name="settings_open">فتح</string>
+    <string name="ai_engine_reason">المحرك: %1$s</string>
+    <string name="ai_threshold_current">مثير %1$d%% · صريح %2$d%%</string>
+    <string name="history_module">الوحدة</string>
+    <string name="history_when">الوقت</string>
+
+    <string name="sensitivity_low">مرن</string>
+    <string name="sensitivity_balanced">متوازن</string>
+    <string name="sensitivity_high">صارم</string>
+    <string name="ai_engine_scale_note">المحرك التقديري نشط: تُضبط الحدود بمعامل 0.72 لأن سقف ثقة هذا المحرك 62%. إضافة نموذج مدرَّب تعيد الحدود إلى مقياس النموذج.</string>
+    <string name="ai_blur_note">التغطية تُنفَّذ كطبقة حجب معتمة. أندرويد لا يسمح لتطبيق طرف ثالث بتطبيق ضبابية بصرية على بكسلات تطبيق آخر.</string>
+</resources>
