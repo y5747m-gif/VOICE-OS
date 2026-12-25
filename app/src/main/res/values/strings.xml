@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FARES BLUR</string>
+    <string name="app_slogan">Protect Your Eyes. Control What You See.</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_social">Social</string>
+    <string name="nav_ai">AI Engine</string>
+    <string name="nav_web">Web &amp; Search</string>
+    <string name="nav_history">History</string>
+    <string name="nav_privacy">Privacy</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common -->
+    <string name="common_ok">OK</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_back">Back</string>
+    <string name="common_continue">Continue</string>
+    <string name="common_skip">Skip</string>
+    <string name="common_done">Done</string>
+    <string name="common_enable">Enable</string>
+    <string name="common_disable">Disable</string>
+    <string name="common_enabled">Enabled</string>
+    <string name="common_disabled">Disabled</string>
+    <string name="common_on">On</string>
+    <string name="common_off">Off</string>
+    <string name="common_apply">Apply</string>
+    <string name="common_reset">Reset</string>
+    <string name="common_delete">Delete</string>
+    <string name="common_clear">Clear</string>
+    <string name="common_close">Close</string>
+    <string name="common_unknown">Unknown</string>
+    <string name="common_loading">Loading…</string>
+    <string name="common_not_available">Not available</string>
+    <string name="common_permission_required">Permission required</string>
+    <string name="common_open_settings">Open settings</string>
+    <string name="common_granted">Granted</string>
+    <string name="common_not_granted">Not granted</string>
+    <string name="common_add">Add</string>
+    <string name="common_remove">Remove</string>
+    <string name="common_yes">Yes</string>
+    <string name="common_no">No</string>
+    <string name="common_minutes_ago">%1$d min ago</string>
+    <string name="common_hours_ago">%1$d h ago</string>
+    <string name="common_days_ago">%1$d d ago</string>
+
+    <!-- Support levels -->
+    <string name="support_full">Full</string>
+    <string name="support_partial">Partial</string>
+    <string name="support_none">Unsupported</string>
+    <string name="support_unverified">Unverified</string>
+
+    <!-- Service health -->
+    <string name="health_healthy">Healthy</string>
+    <string name="health_degraded">Degraded</string>
+    <string name="health_stopped">Stopped</string>
+    <string name="health_permission_missing">Permission missing</string>
+    <string name="health_error">Error</string>
+
+    <!-- Content categories -->
+    <string name="category_safe">Safe</string>
+    <string name="category_suggestive">Suggestive</string>
+    <string name="category_partial_nudity">Partial nudity</string>
+    <string name="category_explicit_nudity">Explicit nudity</string>
+    <string name="category_sexual_content">Sexual content</string>
+
+    <!-- Splash -->
+    <string name="splash_initialising">Initialising protection engine</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title_1">Protection that works while you scroll</string>
+    <string name="onboarding_body_1">FARES BLUR analyses what is visible on your screen on-device and covers explicit imagery before it reaches your eyes — inside supported social apps, video players and browsers.</string>
+    <string name="onboarding_title_2">On-device AI. Nothing uploaded.</string>
+    <string name="onboarding_body_2">Frames are analysed locally by FARES VISION AI. Screenshots are discarded immediately after inference. No image ever leaves your phone, and no explicit image is ever stored.</string>
+    <string name="onboarding_title_3">Honest about limits</string>
+    <string name="onboarding_body_3">Android does not let any app read every other app\'s screen. FARES BLUR shows a real compatibility level for every app, requires your explicit consent for screen access, and tells you when protection cannot work.</string>
+    <string name="onboarding_get_started">Set up protection</string>
+
+    <!-- Permission wizard -->
+    <string name="perm_wizard_title">Permission setup</string>
+    <string name="perm_wizard_subtitle">Each permission below is required for a specific protection layer. Nothing is requested silently.</string>
+    <string name="perm_accessibility_title">Accessibility service</string>
+    <string name="perm_accessibility_why">Required to know which app is in the foreground, to inspect browser search fields locally, and to draw the protection overlay over other apps. FARES BLUR does not read passwords, messages or keystrokes.</string>
+    <string name="perm_projection_title">Screen capture (MediaProjection)</string>
+    <string name="perm_projection_why">Required to analyse visible frames for explicit content. You approve a capture session from a system dialog, it can be revoked at any time, and no frame is ever written to storage or uploaded.</string>
+    <string name="perm_vpn_title">Local DNS filter (VpnService)</string>
+    <string name="perm_vpn_why">Required to block adult domains. The tunnel is local-only: blocked domains are answered with NXDOMAIN, all other DNS queries are forwarded upstream. Traffic content is never inspected, logged or proxied.</string>
+    <string name="perm_notifications_title">Notifications</string>
+    <string name="perm_notifications_why">Required to show the mandatory foreground-service notification and to report protection events or service failures.</string>
+    <string name="perm_battery_title">Battery optimisation exemption</string>
+    <string name="perm_battery_why">Optional. Without it Android may stop monitoring after long idle periods. Protection is never able to restart itself silently — you will always see a notification when it stops.</string>
+    <string name="perm_finish">Finish setup</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">Dashboard</string>
+    <string name="dashboard_status_active">Protection active</string>
+    <string name="dashboard_status_partial">Partially active</string>
+    <string name="dashboard_status_inactive">Protection inactive</string>
+    <string name="dashboard_status_body_active">%1$d of %2$d protection layers running.</string>
+    <string name="dashboard_status_body_inactive">No protection layer is running. Start protection to begin monitoring.</string>
+    <string name="dashboard_start">Start protection</string>
+    <string name="dashboard_stop">Stop protection</string>
+    <string name="dashboard_layers">Protection layers</string>
+    <string name="dashboard_layer_image">Image protection</string>
+    <string name="dashboard_layer_video">Video protection</string>
+    <string name="dashboard_layer_screen">Screen monitoring</string>
+    <string name="dashboard_layer_web">Website filtering</string>
+    <string name="dashboard_layer_search">Search protection</string>
+    <string name="dashboard_layer_blur">Blur overlay</string>
+    <string name="dashboard_engine">AI engine</string>
+    <string name="dashboard_engine_tflite">TensorFlow Lite model</string>
+    <string name="dashboard_engine_heuristic">Heuristic baseline (no model bundled)</string>
+    <string name="dashboard_engine_heuristic_note">A trained model is not bundled in this build. The on-device baseline engine (skin-tone + structure analysis) is active with reduced confidence. See README to add a model.</string>
+    <string name="dashboard_engine_latency">%1$d ms / frame</string>
+    <string name="dashboard_recent_events">Recent protection events</string>
+    <string name="dashboard_no_events">No protection events recorded yet.</string>
+    <string name="dashboard_view_history">View full history</string>
+    <string name="dashboard_events_today">Events today</string>
+    <string name="dashboard_blocked_total">Total protected</string>
+    <string name="dashboard_foreground_app">Foreground app</string>
+    <string name="dashboard_foreground_none">No monitored app detected</string>
+
+    <!-- Social protection -->
+    <string name="social_title">Cross-App Social Media Protection</string>
+    <string name="social_subtitle">Compatibility is measured per app, not assumed. Tap a card to see what is technically possible.</string>
+    <string name="social_installed">Installed</string>
+    <string name="social_not_installed">Not installed</string>
+    <string name="social_capabilities">Supported features</string>
+    <string name="social_limitations">Limitations</string>
+    <string name="social_probe">Run capture probe</string>
+    <string name="social_probe_running">Probe running — open the app and show a photo feed…</string>
+    <string name="social_probe_capturable">Capture works: frames are readable, screen monitoring can protect this app.</string>
+    <string name="social_probe_blocked">Capture blocked: the app returns protected (black) frames. FARES BLUR can only apply app-level and DNS-level protection for it.</string>
+    <string name="social_probe_failed">Probe failed: screen capture is not running.</string>
+    <string name="social_app_toggle">Per-app protection</string>
+    <string name="social_group_social">Social media</string>
+    <string name="social_group_messaging">Messaging</string>
+    <string name="social_group_video">Video</string>
+    <string name="social_group_browsers">Browsers</string>
+
+    <!-- AI settings -->
+    <string name="ai_title">FARES VISION AI</string>
+    <string name="ai_subtitle">On-device classification. Every change applies immediately.</string>
+    <string name="ai_sensitivity">Detection sensitivity</string>
+    <string name="ai_sensitivity_hint">Higher sensitivity catches more content and increases false positives.</string>
+    <string name="ai_threshold_suggestive">Suggestive threshold</string>
+    <string name="ai_threshold_explicit">Explicit threshold</string>
+    <string name="ai_threshold_hint">Confidence above this value triggers protection: %1$d%%</string>
+    <string name="ai_blur_intensity">Blur intensity</string>
+    <string name="ai_blur_intensity_low">Light</string>
+    <string name="ai_blur_intensity_medium">Medium</string>
+    <string name="ai_blur_intensity_high">Strong</string>
+    <string name="ai_uncertain_behavior">Uncertain content behaviour</string>
+    <string name="ai_uncertain_blur">Temporary protective blur</string>
+    <string name="ai_uncertain_allow">Allow until confirmed</string>
+    <string name="ai_uncertain_block">Block until confirmed</string>
+    <string name="ai_image_section">Image detection</string>
+    <string name="ai_video_section">Video detection</string>
+    <string name="ai_frame_interval">Frame sampling interval</string>
+    <string name="ai_frame_interval_hint">%1$d ms between analysed frames (adaptive: increases on hot or low battery devices).</string>
+    <string name="ai_battery_guard">Battery-aware throttling</string>
+    <string name="ai_thermal_guard">Thermal throttling</string>
+    <string name="ai_model_section">Model</string>
+    <string name="ai_model_active">Active engine</string>
+    <string name="ai_model_input">Input size</string>
+    <string name="ai_calibration">Calibration test</string>
+    <string name="ai_calibration_body">Run a synthetic self-test that verifies the inference pipeline end-to-end without using any real content.</string>
+    <string name="ai_calibration_run">Run self-test</string>
+    <string name="ai_calibration_result">Self-test: %1$s (%2$d ms)</string>
+    <string name="ai_calibration_pass">passed</string>
+    <string name="ai_calibration_fail">failed</string>
+
+    <!-- Website protection -->
+    <string name="web_title">FARES SAFE WEB</string>
+    <string name="web_subtitle">Domain filtering through a local DNS tunnel, plus Arabic/English search classification.</string>
+    <string name="web_adult_blocking">Adult domain blocking</string>
+    <string name="web_domain_filter">Domain filter status</string>
+    <string name="web_vpn_active">Local DNS filter running</string>
+    <string name="web_vpn_inactive">Local DNS filter stopped — no domains are being blocked</string>
+    <string name="web_blocklist_size">%1$d domains in blocklist</string>
+    <string name="web_last_update">Last blocklist update: %1$s</string>
+    <string name="web_never_updated">never</string>
+    <string name="web_update_now">Update blocklist</string>
+    <string name="web_updating">Updating…</string>
+    <string name="web_custom_blocklist">Custom blocked domains</string>
+    <string name="web_add_domain">Add domain</string>
+    <string name="web_domain_hint">example.com</string>
+    <string name="web_invalid_domain">Enter a valid domain such as example.com</string>
+    <string name="web_no_custom">No custom domains.</string>
+    <string name="web_safesearch">SafeSearch enforcement</string>
+    <string name="web_safesearch_hint">DNS-level SafeSearch forces Google/Bing/YouTube restricted results where the resolver supports it. Otherwise only domain blocking applies.</string>
+    <string name="web_search_protection">Search query protection</string>
+    <string name="web_search_hint">Search terms typed in supported browsers are classified locally and never stored.</string>
+    <string name="web_dns_note">Limits: DNS blocking does not stop content served from allowed domains, in-app browsers, or encrypted DNS (Private DNS / DoH). Turn Private DNS off for full coverage.</string>
+    <string name="web_blocked_page_title">Blocked by FARES BLUR</string>
+    <string name="web_blocked_page_body">This domain is on your protection list.</string>
+    <string name="web_private_dns_warning">Private DNS appears to be enabled. Domain filtering cannot intercept encrypted DNS.</string>
+
+    <!-- History -->
+    <string name="history_title">Protection history</string>
+    <string name="history_subtitle">Aggregated, privacy-safe counters. No images, frames or query text are stored.</string>
+    <string name="history_total">Total events</string>
+    <string name="history_images">Image events</string>
+    <string name="history_videos">Video events</string>
+    <string name="history_web">Web blocks</string>
+    <string name="history_search">Search events</string>
+    <string name="history_recent">Recent events</string>
+    <string name="history_empty">Nothing recorded yet.</string>
+    <string name="history_clear">Clear history</string>
+    <string name="history_cleared">History cleared</string>
+    <string name="history_retention">Retention</string>
+    <string name="history_retention_value">%1$d days</string>
+    <string name="history_privacy_note">Events contain: timestamp, module, category, confidence band and app package. Nothing else.</string>
+    <string name="history_confidence">Confidence %1$d%%</string>
+
+    <!-- Privacy center -->
+    <string name="privacy_title">Privacy center</string>
+    <string name="privacy_local">100% on-device processing</string>
+    <string name="privacy_local_body">Inference runs on your phone. Frames are held in memory only for the duration of analysis, then discarded.</string>
+    <string name="privacy_no_upload">No uploads by default</string>
+    <string name="privacy_no_upload_body">FARES BLUR never uploads screenshots, frames or search queries. The only network request is the optional blocklist download.</string>
+    <string name="privacy_no_storage">No explicit content stored</string>
+    <string name="privacy_no_storage_body">Detected images are never written to disk, cache or history. Only counters and categories are recorded.</string>
+    <string name="privacy_permissions">Permissions in use</string>
+    <string name="privacy_data">What is stored on this device</string>
+    <string name="privacy_data_body">Configuration (encrypted with an Android Keystore key), protection counters, custom blocklist entries and app compatibility probe results.</string>
+    <string name="privacy_delete">Delete all local data</string>
+    <string name="privacy_delete_confirm">This deletes history, custom domains and settings. Protection will stop.</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="privacy_no_sale">No analytics, no tracking, no data sale.</string>
+    <string name="privacy_keystore">Configuration encryption</string>
+    <string name="privacy_keystore_value">AES-256-GCM, key held in Android Keystore</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_system">System default</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_ar">العربية</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_dark">AMOLED dark (default)</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_notify_events">Notify on protection events</string>
+    <string name="settings_notify_failures">Notify on service failure</string>
+    <string name="settings_protection">Protection</string>
+    <string name="settings_diagnostics">Diagnostics</string>
+    <string name="settings_run_diagnostics">Run service diagnostics</string>
+    <string name="settings_diagnostics_body">Checks each service, permission and the inference pipeline, then reports real results.</string>
+    <string name="settings_about">About</string>
+    <string name="settings_version">Version %1$s (%2$d)</string>
+    <string name="settings_device_tier">Device tier: %1$s</string>
+    <string name="settings_battery_opt">Battery optimisation</string>
+    <string name="settings_battery_opt_on">Exempt (recommended)</string>
+    <string name="settings_battery_opt_off">Restricted by system</string>
+    <string name="settings_reset_onboarding">Show onboarding again</string>
+    <string name="settings_disclaimer">FARES BLUR is a content filter, not a guarantee. It cannot protect content that Android or the target app hides from screen capture, and it may miss content or flag safe content. Always supervise minors directly.</string>
+    <string name="settings_policy_note">Google Play: accessibility and VPN usage must be declared and justified. See docs/PLAY_POLICY.md.</string>
+
+    <!-- Blur / shield -->
+    <string name="shield_title">Content hidden</string>
+    <string name="shield_body">Explicit content was detected in %1$s.</string>
+    <string name="shield_reveal">Reveal for 10 s</string>
+    <string name="shield_blocked_page">Blocked by FARES BLUR</string>
+    <string name="shield_search_warning">This search looks unsafe</string>
+    <string name="shield_search_body">FARES BLUR flagged this query. Turn on SafeSearch or change your query.</string>
+    <string name="shield_dismiss">Dismiss</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_service">Protection service</string>
+    <string name="notif_channel_service_desc">Ongoing notification required while screen monitoring runs.</string>
+    <string name="notif_channel_events">Protection events</string>
+    <string name="notif_channel_events_desc">Alerts when content is hidden or blocked.</string>
+    <string name="notif_service_title">FARES BLUR protection active</string>
+    <string name="notif_service_text">Monitoring %1$s • %2$d events today</string>
+    <string name="notif_service_text_idle">Waiting for a monitored app</string>
+    <string name="notif_stopped_title">Protection stopped</string>
+    <string name="notif_stopped_text">A protection layer stopped unexpectedly. Tap to review.</string>
+    <string name="notif_event_title">Content hidden</string>
+    <string name="notif_event_text">%1$s — %2$s</string>
+
+    <!-- Accessibility service description (shown by Android) -->
+    <string name="accessibility_service_label">FARES BLUR protection</string>
+    <string name="accessibility_service_description">Detects which app is in the foreground, inspects browser search fields locally, and draws the protection overlay over explicit content. FARES BLUR does not collect passwords, messages or keystrokes, and never uploads screen content.</string>
+
+    <!-- Diagnostics results -->
+    <string name="diag_accessibility">Accessibility service</string>
+    <string name="diag_projection">Screen capture session</string>
+    <string name="diag_vpn">DNS filter</string>
+    <string name="diag_engine">Vision engine</string>
+    <string name="diag_database">Event database</string>
+    <string name="diag_overlay">Overlay permission path</string>
+    <string name="diag_notifications">Notifications</string>
+
+    <!-- Module labels -->
+    <string name="module_image">Image detection</string>
+    <string name="module_video">Video detection</string>
+    <string name="module_screen">Screen monitoring</string>
+    <string name="module_web">Website filtering</string>
+    <string name="module_search">Search protection</string>
+    <string name="module_blur">Blur overlay</string>
+    <string name="module_ai">AI classification</string>
+
+    <!-- Capability labels -->
+    <string name="cap_screen_frames">Screen frame analysis</string>
+    <string name="cap_video_frames">Video frame sampling</string>
+    <string name="cap_full_cover">Full-screen cover</string>
+    <string name="cap_region_cover">Region cover</string>
+    <string name="cap_search_fields">Search field inspection</string>
+    <string name="cap_domain_block">Domain blocking</string>
+
+    <!-- Limitation labels -->
+    <string name="limit_flag_secure">Some screens may block capture (FLAG_SECURE)</string>
+    <string name="limit_no_dom">No page/URL access — pixels only</string>
+    <string name="limit_drm">DRM video may appear black in the capture</string>
+    <string name="limit_in_app_browser">Uses its own in-app browser</string>
+    <string name="limit_pixels_only">DNS filtering cannot see inside the app</string>
+    <string name="limit_probe">Needs an on-device capture probe to confirm</string>
+
+    <!-- Misc -->
+    <string name="reason_label">Reason: %1$s</string>
+    <string name="detail_label">%1$s</string>
+    <string name="social_no_installed">None of the listed apps were detected on this device.</string>
+    <string name="social_installed_count">%1$d of %2$d apps detected</string>
+    <string name="dashboard_frames">Frames analysed: %1$d</string>
+    <string name="dashboard_throttled">Sampling reduced: %1$s</string>
+    <string name="web_private_dns_on">Private DNS is ON — encrypted DNS bypasses filtering.</string>
+    <string name="web_open_private_dns">Open Private DNS settings</string>
+    <string name="privacy_probes">App capture probes stored</string>
+    <string name="privacy_no_data">Nothing stored yet</string>
+    <string name="settings_open">Open</string>
+    <string name="ai_engine_reason">Engine: %1$s</string>
+    <string name="ai_threshold_current">Suggestive %1$d%% · Explicit %2$d%%</string>
+    <string name="history_module">Module</string>
+    <string name="history_when">When</string>
+
+    <string name="sensitivity_low">Relaxed</string>
+    <string name="sensitivity_balanced">Balanced</string>
+    <string name="sensitivity_high">Strict</string>
+    <string name="ai_engine_scale_note">Baseline engine active: thresholds are scaled by 0.72 because this engine's confidence is capped at 62%. Adding a trained model restores model-scale thresholds.</string>
+    <string name="ai_blur_note">Blur is implemented as an occluding frosted shield. Android does not allow a third-party app to optically blur another app's pixels.</string>
+</resources>

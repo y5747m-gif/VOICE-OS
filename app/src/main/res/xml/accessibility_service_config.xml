@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Accessibility configuration for FARES BLUR.
+
+  Deliberate limits (honest disclosure):
+  * flagRetrieveInteractiveWindows is NOT used (it would allow reading whole window
+    trees of other apps — we only need text-change events and window state changes).
+  * We do not request canRequestFilterKeyEvents or any secure/system window access.
+  * Text inspection is limited to editable nodes inside supported browser packages,
+    which is used only to classify search queries locally.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged|typeViewTextChanged|typeViewFocused"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds|flagIncludeNotImportantViews"
+    android:canRetrieveWindowContent="true"
+    android:canPerformGestures="false"
+    android:description="@string/accessibility_service_description"
+    android:notificationTimeout="120"
+    android:settingsActivity="com.faresblur.MainActivity" />

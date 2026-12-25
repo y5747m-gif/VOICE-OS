@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Geometric shield + aperture mark. No cartoon shapes, no text. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,26 L76,34 L76,54 C76,66 66,76 54,82 C42,76 32,66 32,54 L32,34 Z"
+        android:strokeColor="#27A8FF"
+        android:strokeWidth="2.4" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,38 L66,43 L66,55 C66,62 60,68 54,71 C48,68 42,62 42,55 L42,43 Z"
+        android:strokeColor="#0878FF"
+        android:strokeWidth="1.8" />
+    <path
+        android:fillColor="#0878FF"
+        android:pathData="M54,48 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <path
+        android:fillColor="#27A8FF"
+        android:pathData="M40,86 L68,86 L68,88 L40,88 Z" />
+</vector>

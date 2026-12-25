@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- FARES BLUR — Black + Electric Blue cybersecurity palette -->
+    <color name="bg_primary">#080A0E</color>
+    <color name="bg_secondary">#10141D</color>
+    <color name="surface_card">#151B26</color>
+    <color name="accent_primary">#0878FF</color>
+    <color name="accent_secondary">#27A8FF</color>
+    <color name="text_primary">#F5F7FC</color>
+    <color name="text_secondary">#929CAB</color>
+    <color name="border_subtle">#252D3A</color>
+    <color name="ic_launcher_background">#080A0E</color>
+</resources>
