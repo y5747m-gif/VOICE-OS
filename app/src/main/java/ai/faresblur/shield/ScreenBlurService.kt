@@ -74,12 +74,16 @@ class ScreenBlurService : Service() {
             stopSelf()
             return START_NOT_STICKY
         }
-        val mediaProjection: MediaProjection = try {
+        val created = try {
             manager.getMediaProjection(resultCode, data)
         } catch (_: Exception) {
+            null
+        }
+        if (created == null) {
             stopSelf()
             return START_NOT_STICKY
         }
+        val mediaProjection: MediaProjection = created
         projection = mediaProjection
         mediaProjection.registerCallback(object : MediaProjection.Callback() {
             override fun onStop() {

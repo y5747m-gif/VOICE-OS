@@ -31,6 +31,8 @@ import kotlinx.coroutines.launch
  * resolver, or hard-code non-listed resolvers, do not pass through this
  * filter. The accessibility layer still covers those cases on screen.
  */
+private fun newTunnelBuilder(): VpnService.Builder = VpnService.Builder()
+
 class ShieldVpnService : VpnService() {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -46,7 +48,7 @@ class ShieldVpnService : VpnService() {
             stopSelf()
             return START_NOT_STICKY
         }
-        val builder = VpnService.Builder()
+        val builder = newTunnelBuilder()
             .setSession("Fares Blur")
             .setMtu(1500)
         DNS_SERVERS.forEach { builder.addRoute(it, 32) }
