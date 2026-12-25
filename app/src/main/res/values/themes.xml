@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <style name="Theme.FaresBlur" parent="android:style/Theme.Material.NoActionBar">
-        <item name="android:windowBackground">#020617</item>
-        <item name="android:colorAccent">#60A5FA</item>
-        <item name="android:windowLightStatusBar">false</item>
-    </style>
-</resources>
