@@ -78,6 +78,15 @@ android {
         unitTests.isReturnDefaultValues = true
     }
 
+    lint {
+        // Advisory in CI: findings are reported, but they never block an installable APK.
+        abortOnError = false
+        checkReleaseBuilds = false
+        textReport = true
+        textOutput = file("stdout")
+        htmlReport = true
+    }
+
     packaging {
         resources {
             excludes += setOf(

@@ -106,8 +106,18 @@ jobs:
 
       # Advisory: lint findings are published but must never block the installable artifact.
       - name: Lint (advisory)
+        if: always()
         continue-on-error: true
-        run: gradle :app:lintDebug --no-daemon --stacktrace
+        run: |
+          set -o pipefail
+          gradle :app:lintDebug --no-daemon --console=plain --stacktrace 2>&1 | tee build-lint.log
+
+      - name: Post lint findings to PR
+        if: always() && github.event_name == 'pull_request'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash tools/ci_report_lint.sh "${{ github.event.pull_request.number }}" build-lint.log
 
       - name: Upload lint report
         if: always()
