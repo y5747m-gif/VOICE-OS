@@ -316,17 +316,17 @@ class FaresVpnService : VpnService() {
     private fun buildNotification(): Notification {
         val text = getString(R.string.web_vpn_active) + " • " +
             getString(R.string.web_blocklist_size, container.blocklistRepository.current().size)
-        val notification = Notification.Builder(this, NotificationHelper.CHANNEL_SERVICE)
+        val builder = Notification.Builder(this, NotificationHelper.CHANNEL_SERVICE)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(getString(R.string.notif_service_title))
             .setContentText(text)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
-            .build()
+        // API 31+: start the FGS without the system's 10 s deferred behaviour.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            notification.foregroundServiceBehavior = Notification.FOREGROUND_SERVICE_IMMEDIATE
+            builder.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
         }
-        return notification
+        return builder.build()
     }
 
     companion object {
