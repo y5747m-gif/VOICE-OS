@@ -148,6 +148,29 @@ def check_references(available: dict[str, set[str]]) -> None:
         )
 
 
+def check_escaping() -> None:
+    """aapt2 rejects unescaped apostrophes/quotes in <string> values, and reports it only as an
+    opaque "Can not extract resource from ParsedResource" build failure. Catch it here instead."""
+    pattern = re.compile(r'<string name="([^"]+)">([\s\S]*?)</string>')
+    backslash = chr(92)
+    for path in (RES / "values" / "strings.xml", RES / "values-ar" / "strings.xml"):
+        if not path.exists():
+            continue
+        raw = path.read_text(encoding="utf-8")
+        for match in pattern.finditer(raw):
+            name, body = match.group(1), match.group(2)
+            for index, char in enumerate(body):
+                if char not in ("'", '"'):
+                    continue
+                if index > 0 and body[index - 1] == backslash:
+                    continue
+                what = "apostrophe" if char == "'" else "double quote"
+                errors.append(
+                    f"{path.relative_to(ROOT)}: string '{name}' has an unescaped {what} "
+                    f"(precede it with a backslash)"
+                )
+
+
 def check_translations(english: dict[str, str], arabic: dict[str, str]) -> None:
     missing = sorted(set(english) - set(arabic))
     extra = sorted(set(arabic) - set(english))
@@ -257,6 +280,7 @@ def main() -> int:
     available = collect_resources()
     check_references(available)
     check_translations(english, arabic)
+    check_escaping()
     check_string_arguments(english)
 
     print(f"english strings : {len(english)}")

@@ -6,6 +6,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -92,6 +96,13 @@ jobs:
           name: faresblur-release-aab
           path: app/build/outputs/bundle/release/*.aab
           if-no-files-found: warn
+
+      # A PR comment is the only failure channel that is reliably readable from outside Actions.
+      - name: Post failure report to PR
+        if: failure() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash tools/ci_post_failure.sh "${{ github.event.pull_request.number }}"
 
       # Advisory: lint findings are published but must never block the installable artifact.
       - name: Lint (advisory)

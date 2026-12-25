@@ -337,6 +337,6 @@
     <string name="sensitivity_low">Relaxed</string>
     <string name="sensitivity_balanced">Balanced</string>
     <string name="sensitivity_high">Strict</string>
-    <string name="ai_engine_scale_note">Baseline engine active: thresholds are scaled by 0.72 because this engine's confidence is capped at 62%. Adding a trained model restores model-scale thresholds.</string>
-    <string name="ai_blur_note">Blur is implemented as an occluding frosted shield. Android does not allow a third-party app to optically blur another app's pixels.</string>
+    <string name="ai_engine_scale_note">Baseline engine active: thresholds are scaled by 0.72 because this engine\'s confidence is capped at 62%. Adding a trained model restores model-scale thresholds.</string>
+    <string name="ai_blur_note">Blur is implemented as an occluding frosted shield. Android does not allow a third-party app to optically blur another app\'s pixels.</string>
 </resources>
