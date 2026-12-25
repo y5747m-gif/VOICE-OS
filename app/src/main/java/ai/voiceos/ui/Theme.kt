@@ -1,5 +1,6 @@
 package ai.voiceos.ui
 
+import android.graphics.Typeface
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -8,9 +9,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import ai.voiceos.settings.AppFont
 
 internal data class VoiceColors(
     val dark: Boolean,
@@ -65,9 +68,31 @@ private val voiceTypography = Typography(
     labelMedium = TextStyle(fontSize = 12.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium),
 )
 
+internal fun AppFont.composeFamily(): FontFamily =
+    FontFamily(Typeface.create(familyName, Typeface.NORMAL))
+
+private fun typographyWith(family: FontFamily): Typography {
+    val base = voiceTypography
+    return Typography(
+        displaySmall = base.displaySmall.copy(fontFamily = family),
+        headlineMedium = base.headlineMedium.copy(fontFamily = family),
+        titleLarge = base.titleLarge.copy(fontFamily = family),
+        titleMedium = base.titleMedium.copy(fontFamily = family),
+        bodyLarge = base.bodyLarge.copy(fontFamily = family),
+        bodyMedium = base.bodyMedium.copy(fontFamily = family),
+        bodySmall = base.bodySmall.copy(fontFamily = family),
+        labelLarge = base.labelLarge.copy(fontFamily = family),
+        labelMedium = base.labelMedium.copy(fontFamily = family),
+    )
+}
+
 @Composable
-internal fun VoiceTheme(dark: Boolean, content: @Composable () -> Unit) {
+internal fun VoiceTheme(dark: Boolean, fontFamily: FontFamily = FontFamily.Default, content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalVoiceColors provides if (dark) nightInk else dayInk) {
-        MaterialTheme(colorScheme = if (dark) night else daylight, typography = voiceTypography, content = content)
+        MaterialTheme(
+            colorScheme = if (dark) night else daylight,
+            typography = typographyWith(fontFamily),
+            content = content,
+        )
     }
 }

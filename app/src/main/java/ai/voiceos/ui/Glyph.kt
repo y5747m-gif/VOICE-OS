@@ -24,6 +24,7 @@ import ai.voiceos.core.DeviceAction
 internal enum class Glyph {
     WAVE, HOME, CHAT, BOLT, GRID, SETTINGS, BACK, NEXT, MIC, STOP, CHECK, ALERT, KEYBOARD, HISTORY, MEMORY,
     SHIELD, INFO, PLAY, CAMERA, PHONE, MAP, WIFI, BLUETOOTH, SCREEN, BATTERY, MUSIC, SOCIAL, SEND, PIN, SOUND, TRASH,
+    EYE, LOCK,
 }
 
 @Composable
@@ -135,6 +136,15 @@ internal fun Mark(
                     path { moveTo(6f, 6f); lineTo(7f, 21f); lineTo(17f, 21f); lineTo(18f, 6f) }
                     line(10f, 10f, 10f, 17f); line(14f, 10f, 14f, 17f)
                 }
+                Glyph.EYE -> {
+                    path { moveTo(2f, 12f); cubicTo(5f, 5f, 19f, 5f, 22f, 12f); cubicTo(19f, 19f, 5f, 19f, 2f, 12f); close() }
+                    circle(12f, 12f, 3.2f)
+                }
+                Glyph.LOCK -> {
+                    box(5f, 10f, 14f, 10f, 2f)
+                    path { moveTo(8f, 10f); lineTo(8f, 7f); quadraticTo(8f, 3.5f, 12f, 3.5f); quadraticTo(16f, 3.5f, 16f, 7f); lineTo(16f, 10f) }
+                    dot(12f, 15f, 1.4f)
+                }
             }
         }
     }
@@ -153,4 +163,5 @@ internal fun DeviceAction.glyph(): Glyph = when (this) {
     DeviceAction.BLUETOOTH -> Glyph.BLUETOOTH
     DeviceAction.DISPLAY -> Glyph.SCREEN
     DeviceAction.BATTERY -> Glyph.BATTERY
+    DeviceAction.SHIELD_ON, DeviceAction.SHIELD_OFF -> Glyph.SHIELD
 }

@@ -17,8 +17,8 @@ if (siteUrl.isNotEmpty()) {
         "voiceOsSiteUrl must be an HTTPS site origin, e.g. https://example.org"
     }
 }
-val appCode = providers.gradleProperty("voiceOsVersionCode").orElse("2").get().toInt()
-val appVersion = providers.gradleProperty("voiceOsVersionName").orElse("0.2.0").get()
+val appCode = providers.gradleProperty("voiceOsVersionCode").orElse("4").get().toInt()
+val appVersion = providers.gradleProperty("voiceOsVersionName").orElse("0.4.0").get()
 require(appCode in 1..2_100_000_000) { "Invalid Android versionCode" }
 require(appVersion.matches(Regex("[A-Za-z0-9][A-Za-z0-9_.+-]{0,31}"))) { "Invalid Android versionName" }
 

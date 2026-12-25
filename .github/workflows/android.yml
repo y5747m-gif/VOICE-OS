@@ -1,4 +1,4 @@
-name: VOICE OS Android
+name: Fares Blur Android
 
 on:
   pull_request:
@@ -74,7 +74,7 @@ jobs:
           fi
       - uses: actions/upload-artifact@v6
         with:
-          name: voice-os-debug
+          name: fares-blur-debug
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 

@@ -26,7 +26,8 @@ class AssistantSmokeTest {
         val local = activity.localized(language)
         val capacity = activity.getSystemService(BatteryManager::class.java)
             ?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
-        compose.onNodeWithTag("home_mic").assertExists()
+        // The Shield is the landing tab now; voice still lives behind the Assistant tab.
+        compose.onNodeWithTag("nav_shield").assertExists()
         compose.onNodeWithTag("nav_assistant").performClick()
         send("Check battery level")
         if (capacity != null && capacity in 0..100) {

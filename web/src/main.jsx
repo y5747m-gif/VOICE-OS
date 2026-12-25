@@ -73,7 +73,7 @@ function AppIcon({ id }) {
 function Topbar({ t, language, page, navigate, toggleLanguage, settings }) {
   return (
     <header className="topbar glass">
-      <button className="brand" onClick={() => navigate('home')} type="button" aria-label={`VOICE OS · ${t.home}`}>
+      <button className="brand" onClick={() => navigate('home')} type="button" aria-label={`Fares Blur · ${t.home}`}>
         <span className="brand-logo" aria-hidden="true"><AudioLines size={25} strokeWidth={2} /></span>
         <span className="brand-title"><strong lang="en" dir="ltr">VOICE<span> OS</span></strong><small>{t.nameLine}</small></span>
       </button>
@@ -396,7 +396,7 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = localeTag(language);
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
-    document.title = language === 'ar' ? 'VOICE OS · واجهتك الصوتية' : 'VOICE OS · Your Voice Workspace';
+    document.title = language === 'ar' ? 'فارس بلور · درع حماية موبايلك' : 'Fares Blur · Your On-Device Shield';
     writePref('language', language);
   }, [language]);
 
@@ -656,7 +656,7 @@ function App() {
           {page === 'actions' && <ActionsPage t={t} language={language} launch={launch} />}
           {page === 'history' && <HistoryPage t={t} language={language} entries={entries} navigate={navigate} clear={() => setDialog('clear')} />}
         </main>
-        <footer><span><ShieldCheck size={15} strokeWidth={1.8} aria-hidden="true" />{t.privacy}</span><span lang="en" dir="ltr">VOICE OS <i /> WEB EDITION</span></footer>
+        <footer><span><ShieldCheck size={15} strokeWidth={1.8} aria-hidden="true" />{t.privacy}</span><span lang="en" dir="ltr">FARES BLUR <i /> DOWNLOAD PAGE</span></footer>
       </div>
       {dialog === 'install' && <Modal title={installLabel.title} icon={Smartphone} onClose={() => setDialog(null)} t={t}>
         <MobilePanel language={language} device={device} beforeRefresh={() => { cancelVoiceInput(); cancelAiRequest(); player.stop(); }}

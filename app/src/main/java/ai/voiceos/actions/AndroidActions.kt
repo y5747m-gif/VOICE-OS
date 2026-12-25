@@ -35,6 +35,18 @@ class AndroidActions : ActionExecutor {
         currentCoroutineContext().ensureActive()
         try {
             if (action == DeviceAction.BATTERY) return@withContext readBattery(activity)
+            // Shield voice commands: turning protection off by voice must not bypass the in-app PIN.
+            if (action == DeviceAction.SHIELD_ON) {
+                ProtectionManager.setMasterEnabled(activity, enabled = true)
+                return@withContext ActionResult.Dispatched
+            }
+            if (action == DeviceAction.SHIELD_OFF) {
+                if (ProtectionManager.store(activity).current().hasPin) {
+                    return@withContext ActionResult.Failed(ActionFailure.BLOCKED)
+                }
+                ProtectionManager.setMasterEnabled(activity, enabled = false)
+                return@withContext ActionResult.Dispatched
+            }
             val intent = when (action) {
                 DeviceAction.WHATSAPP -> activity.launchIntent("com.whatsapp")
                 DeviceAction.YOUTUBE -> activity.launchIntent("com.google.android.youtube")
@@ -50,6 +62,8 @@ class AndroidActions : ActionExecutor {
                 DeviceAction.LOCATION -> Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)
                 DeviceAction.DISPLAY -> Intent(Settings.ACTION_DISPLAY_SETTINGS)
                 DeviceAction.BATTERY -> error("Battery is handled before launching an activity")
+                DeviceAction.SHIELD_ON, DeviceAction.SHIELD_OFF ->
+                    error("Shield toggles are handled before launching an activity")
             } ?: return@withContext ActionResult.Failed(ActionFailure.NO_HANDLER)
             activity.startActivity(intent)
             ActionResult.Dispatched

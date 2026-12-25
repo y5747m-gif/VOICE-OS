@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "VOICE OS",
-  "short_name": "VOICE OS",
-  "description": "واجهة VOICE OS الصوتية للويب",
+  "name": "فارس بلور",
+  "short_name": "فارس بلور",
+  "description": "فارس بلور — درع حماية الموبايل من المحتوى الإباحي",
   "lang": "ar-EG",
   "dir": "rtl",
   "start_url": "/",

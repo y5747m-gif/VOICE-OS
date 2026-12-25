@@ -30,9 +30,25 @@ assert used <= en.keys(), f"Missing resources: {sorted(used - en.keys())}"
 
 manifest = ET.parse(APP / "AndroidManifest.xml").getroot()
 permissions = {e.get(ANDROID + "name") for e in manifest if e.tag.startswith("uses-permission")}
-assert permissions == {"android.permission.RECORD_AUDIO", "android.permission.INTERNET"}, permissions
+# The shield layers are the only background components, and every permission
+# beyond microphone/HTTPS exists for a documented local layer (docs/SHIELD.md).
+assert permissions == {
+    "android.permission.RECORD_AUDIO",
+    "android.permission.INTERNET",
+    "android.permission.SYSTEM_ALERT_WINDOW",
+    "android.permission.PACKAGE_USAGE_STATS",
+    "android.permission.FOREGROUND_SERVICE",
+    "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION",
+    "android.permission.POST_NOTIFICATIONS",
+    "android.permission.RECEIVE_BOOT_COMPLETED",
+}, permissions
 application = manifest.find("application")
 assert application is not None and application.get(ANDROID + "allowBackup") == "false"
 assert application.get(ANDROID + "usesCleartextTraffic") == "false"
-assert not application.findall("service"), "MVP has no background services"
-print(f"VOICE OS resources: {len(ar)} translated strings, {len(used)} Kotlin references, microphone and HTTPS-site permissions only.")
+services = {e.get(ANDROID + "name") for e in application.findall("service")}
+assert services == {
+    ".shield.ShieldVpnService",
+    ".shield.ShieldAccessibilityService",
+    ".shield.ScreenScanService",
+}, services
+print(f"Fares Blur resources: {len(ar)} translated strings, {len(used)} Kotlin references, shield permissions and services allowlisted.")

@@ -65,7 +65,7 @@ export function voiceLine({ locale, code, actionId }) {
     case 'handoff': {
       const action = actionById(actionId);
       if (!action) return null;
-      return ar ? `طلبت من تطبيق VOICE OS يفتح ${action.name.ar} على طول.` : `I asked the VOICE OS app to open ${action.name.en} directly.`;
+      return ar ? `طلبت من تطبيق فارس بلور يفتح ${action.name.ar} على طول.` : `I asked the Fares Blur app to open ${action.name.en} directly.`;
     }
     case 'download': return ar ? 'التطبيق مش مثبّت على التليفون. بنحولك على مكان تحميله على طول.' : 'The app isn’t installed on this phone. Taking you to its download page directly.';
     case 'popup': return ar ? 'المتصفح منع التبويب الجديد. اسمح بالتبويبات المنبثقة وجرّب تاني.' : 'The browser blocked the new tab. Allow pop-ups for this site and try again.';
