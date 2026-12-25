@@ -31,13 +31,35 @@ jobs:
           gradle-version: '8.9'
 
       - name: Unit tests (pure JVM, no emulator)
-        run: gradle :app:testDebugUnitTest --no-daemon --stacktrace
+        run: |
+          set -o pipefail
+          gradle :app:testDebugUnitTest --no-daemon --console=plain --stacktrace 2>&1 | tee build-test.log
+
+      # Compiler output is turned into annotations, which are readable through the Checks API
+      # even when the raw job log is not (see tools/ci_report_errors.sh).
+      - name: Report build errors as annotations
+        if: failure()
+        run: bash tools/ci_report_errors.sh build-test.log
 
       - name: Assemble debug APK
-        run: gradle :app:assembleDebug --no-daemon --stacktrace
+        if: always()
+        run: |
+          set -o pipefail
+          gradle :app:assembleDebug --no-daemon --console=plain --stacktrace 2>&1 | tee build-assemble.log
+
+      - name: Report assemble errors as annotations
+        if: failure()
+        run: bash tools/ci_report_errors.sh build-assemble.log
 
       - name: Bundle release AAB (unsigned unless keystore.properties exists)
-        run: gradle :app:bundleRelease --no-daemon --stacktrace
+        if: always()
+        run: |
+          set -o pipefail
+          gradle :app:bundleRelease --no-daemon --console=plain --stacktrace 2>&1 | tee build-bundle.log
+
+      - name: Report bundle errors as annotations
+        if: failure()
+        run: bash tools/ci_report_errors.sh build-bundle.log
 
       - name: List build outputs
         if: always()
