@@ -1,7 +1,6 @@
 package ai.faresblur.shield
 
 import android.accessibilityservice.AccessibilityService
-import android.accessibilityservice.AccessibilityServiceInfo
 import android.os.Handler
 import android.os.Looper
 import android.view.WindowManager
@@ -23,17 +22,6 @@ class ShieldAccessibilityService : AccessibilityService() {
     private val handler = Handler(Looper.getMainLooper())
     private val scanPending = Runnable { scanActiveWindow() }
     private val lastBlockAt = mutableMapOf<String, Long>()
-
-    override fun onServiceConnected() {
-        super.onServiceConnected()
-        val info = AccessibilityServiceInfo()
-        info.eventTypes = AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED or
-            AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED
-        info.feedbackType = AccessibilityServiceInfo.FEEDBACK_GENERIC
-        info.notificationTimeout = 300
-        info.canRetrieveWindowContent = true
-        setServiceInfo(info)
-    }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         val shield = ProtectionManager.store(applicationContext)
