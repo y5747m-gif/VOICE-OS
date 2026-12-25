@@ -25,7 +25,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import ai.voiceos.R
 import ai.voiceos.ai.messageId
+import androidx.compose.ui.text.font.FontFamily
 import ai.voiceos.settings.Appearance
+import ai.voiceos.settings.AppFont
 import ai.voiceos.settings.RecognitionMode
 import ai.voiceos.settings.UserSettings
 import ai.voiceos.settings.VoiceLanguage
@@ -92,6 +94,24 @@ internal fun SettingsScreen(
         }
     }
     Panel {
+        SectionTitle(stringResource(R.string.settings_font), stringResource(R.string.settings_font_detail))
+        Column(Modifier.selectableGroup()) {
+            AppFont.entries.forEach { font ->
+                val title = when (font) {
+                    AppFont.MODERN -> R.string.font_modern
+                    AppFont.BOLD -> R.string.font_bold
+                    AppFont.LIGHT -> R.string.font_light
+                    AppFont.CONDENSED -> R.string.font_condensed
+                    AppFont.SERIF -> R.string.font_serif
+                    AppFont.MONO -> R.string.font_mono
+                }
+                Choice(stringResource(title), config.font == font, font.composeFamily()) {
+                    update { it.copy(font = font) }
+                }
+            }
+        }
+    }
+    Panel {
         SectionTitle(stringResource(R.string.settings_privacy))
         SettingToggle(stringResource(R.string.settings_history), stringResource(R.string.settings_history_detail), config.keepHistory) { on ->
             update { it.copy(keepHistory = on) }
@@ -113,10 +133,15 @@ internal fun SettingsScreen(
 }
 
 @Composable
-private fun Choice(title: String, selected: Boolean, onClick: () -> Unit) {
+private fun Choice(
+    title: String,
+    selected: Boolean,
+    previewFont: FontFamily? = null,
+    onClick: () -> Unit,
+) {
     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).selectable(selected, role = Role.RadioButton, onClick = onClick),
         horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
         RadioButton(selected, onClick = null)
-        Text(title, style = MaterialTheme.typography.bodyLarge)
+        Text(title, style = MaterialTheme.typography.bodyLarge, fontFamily = previewFont)
     }
 }

@@ -72,6 +72,18 @@ class LocalInterpreter {
                 "البطارية كام", "البطارية فاضل فيها كام", "فاضل كام في البطارية", "شوف البطارية كام",
                 "شحن البطارية كام", "كام في المية البطارية", "قولي نسبة البطارية",
             ).forEach { phrase(DeviceAction.BATTERY, it) }
+            listOf(
+                "turn on protection", "turn protection on", "enable protection", "start protection",
+                "enable the shield", "turn on the shield", "start the shield",
+                "شغل الحماية", "شغلي الحماية", "فعل الحماية", "فعّل الحماية", "تشغيل الحماية",
+                "شغل الدرع", "فعل الدرع", "افتح الحماية",
+            ).forEach { phrase(DeviceAction.SHIELD_ON, it) }
+            listOf(
+                "turn off protection", "turn protection off", "disable protection", "stop protection",
+                "disable the shield", "turn off the shield", "stop the shield",
+                "اقفل الحماية", "اقفلي الحماية", "اوقف الحماية", "اوقفي الحماية", "اطفي الحماية",
+                "إيقاف الحماية", "عطل الحماية", "اقفل الدرع",
+            ).forEach { phrase(DeviceAction.SHIELD_OFF, it) }
         }
 
         private fun normalize(input: String): String = Normalizer.normalize(input, Normalizer.Form.NFKC)

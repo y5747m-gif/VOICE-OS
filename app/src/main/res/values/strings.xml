@@ -2,10 +2,10 @@
 <resources>
 
     <!-- Identity & navigation -->
-    <string name="app_name" translatable="false">VOICE OS</string>
-    <string name="orb_label" translatable="false">01 / VOICE CORE</string>
-    <string name="tagline" translatable="false">Your Phone. Your Voice. Your Intelligence.</string>
-    <string name="brand_caption">Voice interface</string>
+    <string name="app_name">Fares Blur</string>
+    <string name="orb_label">01 / FARES BLUR CORE</string>
+    <string name="tagline">Block adult content, right on your phone.</string>
+    <string name="brand_caption">On-device shield</string>
     <string name="nav_home">Home</string>
     <string name="nav_assistant">Assistant</string>
     <string name="nav_actions">Actions</string>
@@ -61,7 +61,7 @@
     <string name="transcript_final">Your command</string>
     <string name="transcript_partial">What we’re hearing</string>
     <string name="single_step">01 / DEVICE ACTION</string>
-    <string name="reply_label">VOICE OS RESPONSE</string>
+    <string name="reply_label">FARES BLUR RESPONSE</string>
     <string name="checking_command">Matching your request to a supported action.</string>
     <string name="checking_platform">Requesting the action from Android.</string>
     <string name="replay">Read reply aloud</string>
@@ -73,7 +73,7 @@
     <string name="reply_battery">Battery level is %1$s.</string>
     <string name="reply_no_handler">Android couldn’t find an available app to open %1$s.</string>
     <string name="reply_blocked">Android blocked the request for %1$s.</string>
-    <string name="reply_not_foreground">Keep VOICE OS open on screen to run the command.</string>
+    <string name="reply_not_foreground">Keep Fares Blur open on screen to run the command.</string>
     <string name="reply_no_battery">Android didn’t return a battery percentage on this device.</string>
     <string name="reply_platform_error">Android couldn’t complete the request for %1$s.</string>
     <string name="reply_stopped">The current operation was cancelled before handoff.</string>
@@ -102,7 +102,7 @@
     <string name="actions_title">Action catalog</string>
     <string name="actions_intro">Tap to run or say the example. Apps and panels depend on what’s available on your device.</string>
     <string name="group_apps">Open apps</string>
-    <string name="group_apps_detail">Launch only. VOICE OS doesn’t send messages, place calls or control app content.</string>
+    <string name="group_apps_detail">Launch only. Fares Blur doesn’t send messages, place calls or control app content.</string>
     <string name="group_panels">Android settings</string>
     <string name="group_panels_detail">Opens each settings screen without changing any values.</string>
     <string name="group_device">Device information</string>
@@ -139,7 +139,7 @@
     <!-- More & memory -->
     <string name="more_kicker">CONTROL CENTER</string>
     <string name="more_title">Make it yours</string>
-    <string name="more_intro">Manage what stays on your phone and how VOICE OS works.</string>
+    <string name="more_intro">Manage what stays on your phone and how Fares Blur works.</string>
     <string name="more_memory">View, edit or delete your display name.</string>
     <string name="more_history">See real outcomes and clear activity.</string>
     <string name="more_automations">Choose the actions pinned to Home.</string>
@@ -148,7 +148,7 @@
     <string name="more_about">Version, capabilities and boundaries.</string>
     <string name="memory_kicker">LOCAL MEMORY</string>
     <string name="memory_title">Personal memory</string>
-    <string name="memory_intro">VOICE OS remembers only the profile detail you choose to save.</string>
+    <string name="memory_intro">Fares Blur remembers only the profile detail you choose to save.</string>
     <string name="memory_name_title">How should we greet you?</string>
     <string name="memory_name_intro">Your display name appears in the Home greeting. It’s optional and isn’t sent with commands.</string>
     <string name="memory_name">Display name</string>
@@ -199,7 +199,7 @@
     <string name="provider_system_toggle">Use the Android speech provider</string>
     <string name="provider_system_toggle_detail">Off uses on-device mode only. On may send audio to the device provider.</string>
     <string name="provider_consent_title">Allow the Android speech provider?</string>
-    <string name="provider_consent">The provider installed on your phone may send microphone audio to its own service. VOICE OS does not run that service. You can keep on-device mode and type instead.</string>
+    <string name="provider_consent">The provider installed on your phone may send microphone audio to its own service. Fares Blur does not run that service. You can keep on-device mode and type instead.</string>
     <string name="provider_use_system">Use provider</string>
     <string name="settings_speak">Speak replies</string>
     <string name="settings_speak_detail">Automatically read results using an installed offline voice, when available.</string>
@@ -226,11 +226,11 @@
     <string name="permission_retry_hint">If Android doesn’t show a new prompt, manage access in Android app settings.</string>
     <string name="permission_android_settings">Open Android app settings</string>
     <string name="permission_settings_failed">Android couldn’t open app settings. Open Apps from the Android Settings app.</string>
-    <string name="permissions_limits">VOICE OS doesn’t request contacts, camera, location, call or message access. It only opens the relevant Android screens.</string>
-    <string name="about_kicker">VOICE OS / ANDROID</string>
+    <string name="permissions_limits">Fares Blur doesn’t request contacts, camera, location, call or message access. It only opens the relevant Android screens.</string>
+    <string name="about_kicker">FARES BLUR / ANDROID</string>
     <string name="about_intro">A voice interface for real Android actions.</string>
     <string name="about_version">VERSION %1$s · MVP</string>
-    <string name="about_product">VOICE OS is a regular Android app. It uses official APIs to hand off actions to the system, rather than pretending to be the operating system.</string>
+    <string name="about_product">Fares Blur is a regular Android app. It uses official APIs to hand off actions to the system, rather than pretending to be the operating system.</string>
     <string name="about_scope">What this release does</string>
     <string name="about_dispatch">Uses a local bilingual grammar for one command at a time. A launch reply means Android accepted the request, not that another app performed a task.</string>
     <string name="about_privacy">Local actions work without a server. Connecting to a website for APK releases does not sync any history or voice data.</string>
@@ -239,9 +239,9 @@
     <!-- Site connection and Android releases -->
     <string name="nav_site">Website &amp; updates</string>
     <string name="site_kicker">WEB CONNECTION</string>
-    <string name="site_intro">Connect this Android app to your VOICE OS website and check for a signed update.</string>
+    <string name="site_intro">Connect this Android app to your Fares Blur website and check for a signed update.</string>
     <string name="site_address">Official website</string>
-    <string name="site_address_detail">Save the HTTPS address of your own VOICE OS website. No commands, audio or history are uploaded.</string>
+    <string name="site_address_detail">Save the HTTPS address of your own Fares Blur website. No commands, audio or history are uploaded.</string>
     <string name="site_url">HTTPS website address</string>
     <string name="site_invalid">Enter an HTTPS address without a path, query, or account details.</string>
     <string name="site_save">Save website</string>
@@ -264,4 +264,110 @@
     <string name="site_download">Download in browser</string>
     <string name="site_browser_error">Android could not open a browser for the link.</string>
     <string name="site_install_note">Downloads open in your browser. After downloading, open the file and confirm in Android. Installation is never automatic.</string>
+    <!-- Shield: on-device adult-content blocking -->
+    <string name="nav_shield">Shield</string>
+    <string name="action_shield_on">Turn protection on</string>
+    <string name="phrase_shield_on">turn on protection</string>
+    <string name="action_shield_off">Turn protection off</string>
+    <string name="phrase_shield_off">turn off protection</string>
+    <string name="shield_accessibility_label">Fares Blur screen monitoring</string>
+    <string name="shield_kicker">ON-DEVICE PROTECTION</string>
+    <string name="shield_title">Shield</string>
+    <string name="shield_intro">Blocks porn sites, adult apps and sexual images on this phone. Everything runs locally — no account, nothing uploaded.</string>
+    <string name="shield_status_on">Protection is on</string>
+    <string name="shield_status_off">Protection is off</string>
+    <string name="shield_master_toggle">Turn on protection on this phone</string>
+    <string name="shield_master_detail">When on, the enabled layers below start right away. Missing permissions are listed underneath.</string>
+    <string name="shield_blocked_total">Blocked attempts: %1$d</string>
+    <string name="shield_last_block">Last block: %1$s</string>
+    <string name="shield_privacy_note">No screenshots and no page text are ever saved or sent. The log keeps only time, category and the domain or app name — all on this phone.</string>
+    <string name="shield_permissions_title">Permissions Android asks for</string>
+    <string name="shield_perm_accessibility">Accessibility (screen monitoring)</string>
+    <string name="shield_perm_accessibility_detail">Lets Android tell us which app is in front and what text is on screen, so blocked sites and words can be caught. Without it, app screens are not watched.</string>
+    <string name="shield_perm_vpn">Local domain filter (VPN)</string>
+    <string name="shield_perm_vpn_detail">Routes domain-name lookups only to a resolver on this phone and answers “not found” for blocked domains. Your other traffic never passes through us.</string>
+    <string name="shield_perm_overlay">Display over other apps</string>
+    <string name="shield_perm_overlay_detail">Lets the block screen cover an offending app and hide whatever opened. Also required by image scanning.</string>
+    <string name="shield_perm_usage">Usage access</string>
+    <string name="shield_perm_usage_detail">Helps identify the foreground app. Optional, because screen monitoring usually covers it.</string>
+    <string name="shield_perm_notifications">Notifications</string>
+    <string name="shield_perm_notifications_detail">So the image-scanning status notification is clearly visible while it runs.</string>
+    <string name="shield_perm_battery">Ignore battery optimization</string>
+    <string name="shield_perm_battery_detail">Optional. Makes it less likely Android stops the filters in the background.</string>
+    <string name="shield_perm_screen">Screen sharing for image checks</string>
+    <string name="shield_perm_screen_detail">Optional and experimental. Android asks again every time you start it and shows its cast indicator. No image is stored.</string>
+    <string name="shield_optional">Optional</string>
+    <string name="shield_grant">Enable</string>
+    <string name="shield_layers_title">Protection layers</string>
+    <string name="shield_layer_dns">Block adult domains</string>
+    <string name="shield_layer_dns_detail">Stops known porn sites and any new domain with an adult name, in any app or browser, before the page even opens.</string>
+    <string name="shield_layer_monitor">Watch the screen</string>
+    <string name="shield_layer_monitor_detail">Follows the foreground app, address bars and on-screen words, and closes blocked content immediately.</string>
+    <string name="shield_layer_image">Scan on-screen images</string>
+    <string name="shield_layer_image_detail">Experimental: samples small colour grids from the screen and estimates skin-like tones. It can err both ways — set the sensitivity to taste.</string>
+    <string name="shield_sensitivity_title">Image sensitivity</string>
+    <string name="shield_sens_sensitive">Higher</string>
+    <string name="shield_sens_sensitive_detail">Blocks sooner, with more false positives.</string>
+    <string name="shield_sens_balanced">Balanced</string>
+    <string name="shield_sens_balanced_detail">A sane starting point for most people.</string>
+    <string name="shield_sens_lenient">Lower</string>
+    <string name="shield_sens_lenient_detail">Blocks only obvious images, with fewer mistakes.</string>
+    <string name="shield_apps_title">Fully blocked apps</string>
+    <string name="shield_apps_detail">Any app you pick here is closed as soon as it comes to the front. Your browsers are not blocked wholesale — adult content inside them is.</string>
+    <string name="shield_apps_pick">Choose apps</string>
+    <string name="shield_apps_search">Search apps</string>
+    <string name="shield_apps_none">No apps are fully blocked yet.</string>
+    <string name="shield_domains_title">Extra blocked domains</string>
+    <string name="shield_domains_detail">Enter bare domain names like example.com. Subdomains are covered automatically.</string>
+    <string name="shield_domain_hint">example.com</string>
+    <string name="shield_domain_invalid">Enter a valid domain like example.com</string>
+    <string name="shield_add">Add</string>
+    <string name="shield_allowed_title">Allowed domains (exceptions)</string>
+    <string name="shield_allowed_detail">These always pass, even if a rule would block them. Use this for false positives.</string>
+    <string name="shield_keywords_title">Extra blocked words</string>
+    <string name="shield_keywords_detail">Words or phrases of your own, on top of the built-in Arabic/English list. A matched word is never shown or saved.</string>
+    <string name="shield_keyword_hint">word or phrase</string>
+    <string name="shield_events_title">Recent blocks</string>
+    <string name="shield_events_empty">Nothing blocked yet</string>
+    <string name="shield_events_empty_detail">Blocked attempts appear here with time, category and domain or app name only — no text, no images.</string>
+    <string name="shield_clear_log">Clear block log</string>
+    <string name="shield_clear_confirm">Clear the local block log and counters? Protection settings stay unchanged.</string>
+    <string name="shield_cat_app">App</string>
+    <string name="shield_cat_domain">Site</string>
+    <string name="shield_cat_text">Word on screen</string>
+    <string name="shield_cat_image">Image on screen</string>
+    <string name="shield_pin_title">Optional PIN</string>
+    <string name="shield_pin_detail">With a PIN set, turning protection off here or by voice asks for it first. The phone owner can still uninstall the app or revoke its Android permissions, so this is a self-control aid, not a tamper-proof lock.</string>
+    <string name="shield_pin_set">Set a PIN</string>
+    <string name="shield_pin_change">Change PIN</string>
+    <string name="shield_pin_remove">Remove PIN</string>
+    <string name="shield_pin_new_label">New PIN (4–8 digits)</string>
+    <string name="shield_pin_current_label">Current PIN</string>
+    <string name="shield_pin_wrong">Wrong PIN</string>
+    <string name="shield_pin_invalid">Use 4 to 8 digits only.</string>
+    <string name="shield_limits_title">Honest limits</string>
+    <string name="shield_limits">Apps using their own DNS-over-HTTPS can pass the domain filter; screen monitoring partly covers those. Image scanning is a rough heuristic, not nudity detection. And the app can be uninstalled from Android settings. This helps you control yourself — it is not unbreakable supervision.</string>
+    <string name="shield_blocked_title">Content blocked</string>
+    <string name="shield_blocked_msg_app">This app is blocked on this phone.</string>
+    <string name="shield_blocked_msg_domain">This site is on the blocked adult-domain list.</string>
+    <string name="shield_blocked_msg_text">Sexual content appeared on screen and was blocked.</string>
+    <string name="shield_blocked_msg_image">A pornographic image appeared on screen and was blocked.</string>
+    <string name="shield_blocked_detail">Fares Blur hid this content. Nothing was recorded, screenshotted or uploaded.</string>
+    <string name="shield_action_back">Go back</string>
+    <string name="shield_action_home">Close and go Home</string>
+    <string name="shield_scan_notification">Checking on-screen images now</string>
+    <string name="shield_vpn_running">Domain filter is running now</string>
+    <string name="shield_vpn_not_running">Domain filter is not running</string>
+    <string name="shield_more_detail">Block adult sites, apps and images locally.</string>
+    <string name="about_shield_notice">Shield: a local domain filter plus screen monitoring block adult sites, chosen apps and sexual words on this device. Image scanning is optional and experimental, and can miss or wrongly block content.</string>
+    <string name="shield_action_confirm">Confirm</string>
+    <string name="settings_font">Font</string>
+    <string name="settings_font_detail">Changes text everywhere in the app. Each choice is previewed in its own font below.</string>
+    <string name="font_modern">Modern sans</string>
+    <string name="font_bold">Extra bold sans</string>
+    <string name="font_light">Light sans</string>
+    <string name="font_condensed">Condensed sans</string>
+    <string name="font_serif">Serif classic</string>
+    <string name="font_mono">Monospace</string>
+    <string name="shield_remove_item">Remove</string>
 </resources>

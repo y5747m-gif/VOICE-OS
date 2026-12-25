@@ -55,6 +55,7 @@ internal fun MoreScreen(navigate: (Page) -> Unit) = ScrollPage {
     PageHeading(stringResource(R.string.more_kicker), stringResource(R.string.more_title), stringResource(R.string.more_intro))
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         listOf(
+            Page.SHIELD to R.string.shield_more_detail, Page.HOME to R.string.home_intro,
             Page.SITE to R.string.site_intro, Page.MEMORY to R.string.more_memory, Page.HISTORY to R.string.more_history,
             Page.AUTOMATIONS to R.string.more_automations, Page.SETTINGS to R.string.more_settings,
             Page.PERMISSIONS to R.string.more_permissions, Page.ABOUT to R.string.more_about,
@@ -199,6 +200,7 @@ internal fun PermissionsScreen(
         TextButton(onClick = { navigate(Page.SETTINGS) }) { Text(stringResource(R.string.voice_settings_link)) }
     }
     Notice(Glyph.SHIELD, stringResource(R.string.permissions_limits))
+    RowTile(Glyph.SHIELD, stringResource(R.string.nav_shield), stringResource(R.string.shield_more_detail)) { navigate(Page.SHIELD) }
     RowTile(Glyph.KEYBOARD, stringResource(R.string.type_instead), stringResource(R.string.assistant_intro)) { navigate(Page.ASSISTANT) }
 }
 
@@ -216,6 +218,7 @@ internal fun AboutScreen(navigate: (Page) -> Unit) = ScrollPage {
     Panel {
         SectionTitle(stringResource(R.string.about_scope))
         Notice(Glyph.BOLT, stringResource(R.string.about_dispatch))
+        Notice(Glyph.SHIELD, stringResource(R.string.about_shield_notice))
         Notice(Glyph.SHIELD, stringResource(R.string.about_privacy))
         Notice(Glyph.INFO, stringResource(R.string.about_limitations))
     }

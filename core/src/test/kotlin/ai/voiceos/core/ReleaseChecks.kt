@@ -30,5 +30,5 @@ internal fun verifyReleaseContracts() {
         release(path = "//other.example/voice-os-4.apk"), release(path = "https://other.example/voice-os-4.apk"),
         release(path = "/downloads/../voice-os-4.apk"), release(path = "/downloads/voice-os-5.apk")
     ).all { it == null })
-    println("VOICE OS releases: HTTPS origin, metadata, Android compatibility, monotonic version and signing certificate contracts passed.")
+    println("Fares Blur releases: HTTPS origin, metadata, Android compatibility, monotonic version and signing certificate contracts passed.")
 }

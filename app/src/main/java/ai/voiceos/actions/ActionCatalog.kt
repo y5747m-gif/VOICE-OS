@@ -27,4 +27,6 @@ internal fun DeviceAction.copyText(): ActionText = when (this) {
     LOCATION -> ActionText(R.string.action_location, R.string.phrase_location, ActionGroup.PANELS)
     DISPLAY -> ActionText(R.string.action_display, R.string.phrase_display, ActionGroup.PANELS)
     BATTERY -> ActionText(R.string.action_battery, R.string.phrase_battery, ActionGroup.DEVICE)
+    SHIELD_ON -> ActionText(R.string.action_shield_on, R.string.phrase_shield_on, ActionGroup.DEVICE)
+    SHIELD_OFF -> ActionText(R.string.action_shield_off, R.string.phrase_shield_off, ActionGroup.DEVICE)
 }

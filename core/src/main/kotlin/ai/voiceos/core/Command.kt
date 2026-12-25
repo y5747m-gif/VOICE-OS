@@ -5,7 +5,8 @@ enum class DeviceAction(val key: String) {
     WHATSAPP("whatsapp"), YOUTUBE("youtube"), INSTAGRAM("instagram"), FACEBOOK("facebook"),
     SPOTIFY("spotify"), CAMERA("camera"), DIALER("dialer"), MAPS("maps"),
     SETTINGS("settings"), WIFI("wifi-settings"), BLUETOOTH("bluetooth-settings"),
-    LOCATION("location-settings"), DISPLAY("display-settings"), BATTERY("battery");
+    LOCATION("location-settings"), DISPLAY("display-settings"), BATTERY("battery"),
+    SHIELD_ON("shield-on"), SHIELD_OFF("shield-off");
 
     companion object {
         fun fromKey(key: String): DeviceAction? = entries.firstOrNull { it.key == key }

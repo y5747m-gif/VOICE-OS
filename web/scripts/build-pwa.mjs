@@ -12,4 +12,4 @@ const digest = createHash('sha256').update(serviceWorkerSource).update(process.e
 for (const path of shell) digest.update(path).update(await readFile(join(dist, path.slice(1))));
 const build = digest.digest('hex').slice(0, 16);
 await writeFile(join(dist, 'sw.js'), `const BUILD = ${JSON.stringify(build)};\nconst SHELL = ${JSON.stringify(shell)};\n${serviceWorkerSource}`);
-console.log(`VOICE OS Web shell ${build} · ${shell.length} files`);
+console.log(`Fares Blur web shell ${build} · ${shell.length} files`);

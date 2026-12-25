@@ -13,6 +13,20 @@ internal enum class VoiceLanguage(val key: String, val locale: Locale) {
 internal enum class Appearance(val key: String) { DARK("dark"), LIGHT("light"), SYSTEM("system") }
 internal enum class RecognitionMode { ON_DEVICE, SYSTEM }
 
+/**
+ * Interface font choices backed by pan-device Android system families, so the
+ * picker works offline with no bundled font files. [familyName] is an Android
+ * font-family name resolved by Typeface.create on the device.
+ */
+internal enum class AppFont(val key: String, val familyName: String) {
+    MODERN("modern", "sans-serif"),
+    BOLD("bold", "sans-serif-black"),
+    LIGHT("light", "sans-serif-light"),
+    CONDENSED("condensed", "sans-serif-condensed"),
+    SERIF("serif", "serif"),
+    MONO("mono", "monospace");
+}
+
 internal data class UserSettings(
     val language: VoiceLanguage = VoiceLanguage.ARABIC,
     val appearance: Appearance = Appearance.DARK,
@@ -20,6 +34,7 @@ internal data class UserSettings(
     val speakReplies: Boolean = true,
     val reduceMotion: Boolean = false,
     val keepHistory: Boolean = false,
+    val font: AppFont = AppFont.MODERN,
     val pins: List<DeviceAction> = DEFAULT_PINS,
 ) {
     companion object {
@@ -44,6 +59,7 @@ internal class SettingsStore(context: Context) {
             .putBoolean("reduce_motion", next.reduceMotion)
             .putBoolean("keep_history", next.keepHistory)
             .putString("pins", next.pins.joinToString(",") { it.key })
+            .putString("font", next.font.key)
             .apply()
         mutable.value = next
     }
@@ -55,6 +71,7 @@ internal class SettingsStore(context: Context) {
         speakReplies = preferences.getBoolean("speak_replies", true),
         reduceMotion = preferences.getBoolean("reduce_motion", false),
         keepHistory = preferences.getBoolean("keep_history", false),
+        font = AppFont.entries.find { it.key == preferences.getString("font", null) } ?: AppFont.MODERN,
         pins = preferences.getString("pins", null)?.split(',')?.mapNotNull(DeviceAction::fromKey)
             ?.distinct()?.take(UserSettings.MAX_PINS) ?: UserSettings.DEFAULT_PINS,
     )

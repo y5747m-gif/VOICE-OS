@@ -1,0 +1,46 @@
+name: Fares Blur Android APK
+
+# Builds an installable APK of the phone app (not the website).
+# Manual run: download the fares-blur-debug artifact.
+# Tag push (v*): also publishes a GitHub Release with the APK attached.
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v5
+      - name: Verify the runner's preinstalled Android SDK
+        run: |
+          test -f "$ANDROID_HOME/platforms/android-36/android.jar"
+          test -x "$ANDROID_HOME/build-tools/35.0.0/aapt"
+      - run: ./gradlew --no-daemon --console=plain :core:test :app:assembleDebug
+      - name: Name the APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk fares-blur-debug.apk
+      - uses: actions/upload-artifact@v6
+        with:
+          name: fares-blur-debug
+          path: fares-blur-debug.apk
+          if-no-files-found: error
+      - name: Publish a GitHub Release for tags
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: "${{ github.token }}"
+        run: >-
+          gh release create "${{ github.ref_name }}" fares-blur-debug.apk
+          --title "Fares Blur ${{ github.ref_name }}"
+          --notes "Installable debug-signed APK of Fares Blur (فارس بلور). Install it on Android, open the app, grant the shield permissions, and turn protection on. For a store/production signing key, build a signed release locally — see docs/SHIELD.md."

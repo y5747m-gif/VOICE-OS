@@ -62,7 +62,7 @@ import ai.voiceos.settings.localized
 import ai.voiceos.site.SiteViewModel
 
 internal enum class Page(val title: Int, val glyph: Glyph) {
-    HOME(R.string.nav_home, Glyph.HOME), ASSISTANT(R.string.nav_assistant, Glyph.CHAT),
+    HOME(R.string.nav_home, Glyph.HOME), SHIELD(R.string.nav_shield, Glyph.SHIELD), ASSISTANT(R.string.nav_assistant, Glyph.CHAT),
     ACTIONS(R.string.nav_actions, Glyph.BOLT), MORE(R.string.nav_more, Glyph.GRID),
     MEMORY(R.string.nav_memory, Glyph.MEMORY), HISTORY(R.string.nav_history, Glyph.HISTORY),
     AUTOMATIONS(R.string.nav_automations, Glyph.PIN), SETTINGS(R.string.nav_settings, Glyph.SETTINGS),
@@ -79,7 +79,10 @@ internal fun VoiceOsRoot(
     onMic: () -> Unit,
     onRequestPermission: () -> Unit,
     onOpenAppSettings: () -> Boolean,
+    onRequestVpn: () -> Unit,
+    onRequestScreenCapture: () -> Unit,
 ) {
+    val shieldStore = remember(activity) { (activity.application as ai.voiceos.VoiceOsApplication).shield }
     val siteState by site.state.collectAsStateWithLifecycle()
     val config by model.settings.collectAsStateWithLifecycle()
     val session by model.session.collectAsStateWithLifecycle()
@@ -113,7 +116,11 @@ internal fun VoiceOsRoot(
     fun navigate(target: Page) {
         if (target == page) return
         stack = if (target.isTab) {
-            if (target == Page.HOME) arrayListOf(Page.HOME.name) else arrayListOf(Page.HOME.name, target.name)
+            when (target) {
+                Page.HOME -> arrayListOf(Page.HOME.name)
+                Page.SHIELD -> arrayListOf(Page.SHIELD.name)
+                else -> arrayListOf(Page.HOME.name, target.name)
+            }
         } else if (target.name in stack) {
             ArrayList(stack.take(stack.indexOf(target.name) + 1))
         } else ArrayList(stack + target.name)
@@ -125,7 +132,7 @@ internal fun VoiceOsRoot(
         LocalConfiguration provides context.resources.configuration,
         LocalLayoutDirection provides if (config.language == VoiceLanguage.ARABIC) LayoutDirection.Rtl else LayoutDirection.Ltr,
     ) {
-        VoiceTheme(dark) {
+        VoiceTheme(dark = dark, fontFamily = config.font.composeFamily()) {
             Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
                 val ime = WindowInsets.ime.getBottom(LocalDensity.current) > 0
                 Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
@@ -134,6 +141,7 @@ internal fun VoiceOsRoot(
                     Box(Modifier.weight(1f)) {
                         stateHolder.SaveableStateProvider(page.name) {
                             when (page) {
+                                Page.SHIELD -> ShieldScreen(activity, shieldStore, onRequestVpn, onRequestScreenCapture, ::navigate)
                                 Page.HOME -> HomeScreen(session, audio, config, memory.name, history.entries, voiceIssue, onMic,
                                     model::stop, model::replay, model::runShortcut, ::navigate)
                                 Page.ASSISTANT -> AssistantScreen(session, audio, conversation, voiceIssue, draft, { draft = it },
@@ -190,7 +198,7 @@ private fun VoiceNavigation(selected: Page, navigate: (Page) -> Unit) {
             border = BorderStroke(1.dp, LocalVoiceColors.current.line),
         ) {
             Row(Modifier.fillMaxWidth().padding(5.dp).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                listOf(Page.HOME, Page.ASSISTANT, Page.ACTIONS, Page.MORE).forEach { target ->
+                listOf(Page.SHIELD, Page.ASSISTANT, Page.ACTIONS, Page.MORE).forEach { target ->
                     val active = target == selected
                     val foreground = if (active) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant
                     val shape = RoundedCornerShape(18.dp)
