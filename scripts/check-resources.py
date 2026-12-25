@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify locale coverage/format args and the release manifest's standalone permissions."""
+"""Verify locale coverage/format args, the shield-only manifest, and that no voice service is left."""
 from collections import Counter
 from pathlib import Path
 import re
@@ -32,8 +32,9 @@ manifest = ET.parse(APP / "AndroidManifest.xml").getroot()
 permissions = {e.get(ANDROID + "name") for e in manifest if e.tag.startswith("uses-permission")}
 # The shield layers are the only background components, and every permission
 # beyond microphone/HTTPS exists for a documented local layer (docs/SHIELD.md).
+# The app is a local shield only: no microphone, no speech. INTERNET is the
+# single exception, because the DNS layer forwards allowed queries.
 assert permissions == {
-    "android.permission.RECORD_AUDIO",
     "android.permission.INTERNET",
     "android.permission.SYSTEM_ALERT_WINDOW",
     "android.permission.PACKAGE_USAGE_STATS",
@@ -49,6 +50,13 @@ services = {e.get(ANDROID + "name") for e in application.findall("service")}
 assert services == {
     ".shield.ShieldVpnService",
     ".shield.ShieldAccessibilityService",
-    ".shield.ScreenScanService",
+    ".shield.ScreenBlurService",
 }, services
-print(f"Fares Blur resources: {len(ar)} translated strings, {len(used)} Kotlin references, shield permissions and services allowlisted.")
+
+# Voice OS is gone: no recogniser, no speaker, no assistant state anywhere.
+banned = ("SpeechRecognizer", "TextToSpeech", "RecognitionService", "TTS_SERVICE", "RECORD_AUDIO")
+for source in list((APP / "java").rglob("*.kt")) + [APP / "AndroidManifest.xml"]:
+    text = source.read_text(encoding="utf-8")
+    for token in banned:
+        assert token not in text, f"{source.name} still references {token}"
+print(f"Fares Blur resources: {len(ar)} translated strings, {len(used)} Kotlin references, shield-only permissions and services, no voice services.")

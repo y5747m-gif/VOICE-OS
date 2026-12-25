@@ -1,30 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- The shield is local: no microphone, no account, no upload.
+         INTERNET exists only so the DNS layer can hand the user's own query to the
+         resolver their phone already chose; the app never contacts a server itself. -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Shield layers (all local; see docs/SHIELD.md). -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
-        <intent><action android:name="android.speech.RecognitionService" /></intent>
-        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
-        <package android:name="com.whatsapp" />
-        <package android:name="com.google.android.youtube" />
-        <package android:name="com.instagram.android" />
-        <package android:name="com.facebook.katana" />
-        <package android:name="com.spotify.music" />
-        <package android:name="com.google.android.apps.maps" />
     </queries>
 
     <application
@@ -37,25 +29,21 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FaresBlur"
         android:usesCleartextTraffic="false">
-        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <!-- faresblur://open?action=<catalogue key> — the web edition hands commands straight to the app.
-                 The legacy voiceos scheme stays so links from older web pages still open the app. -->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="faresblur" android:host="open" />
-                <data android:scheme="voiceos" android:host="open" />
             </intent-filter>
         </activity>
 
         <!-- Shield: local DNS filtering through the system VPN framework. -->
         <service
             android:name=".shield.ShieldVpnService"
+            android:exported="true"
             android:label="@string/nav_shield"
             android:permission="android.permission.BIND_VPN_SERVICE">
             <intent-filter>
@@ -66,6 +54,7 @@
         <!-- Shield: foreground-app and on-screen text monitoring. -->
         <service
             android:name=".shield.ShieldAccessibilityService"
+            android:exported="true"
             android:label="@string/shield_accessibility_label"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <meta-data
@@ -76,9 +65,9 @@
             </intent-filter>
         </service>
 
-        <!-- Shield: optional MediaProjection image scanning (fresh user consent per run). -->
+        <!-- Shield: the screen-blur guard (MediaProjection, fresh consent per run). -->
         <service
-            android:name=".shield.ScreenScanService"
+            android:name=".shield.ScreenBlurService"
             android:exported="false"
             android:foregroundServiceType="mediaProjection" />
 
@@ -91,7 +80,7 @@
             </intent-filter>
         </receiver>
 
-        <!-- Fallback block screen when an overlay window cannot be drawn. -->
+        <!-- Fallback block screen when a blur overlay window cannot be drawn. -->
         <activity
             android:name=".shield.BlockActivity"
             android:excludeFromRecents="true"
