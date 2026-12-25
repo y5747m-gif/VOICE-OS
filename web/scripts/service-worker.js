@@ -1,5 +1,5 @@
 /* BUILD and SHELL are set by build-pwa.mjs from the actual built website. */
-const PREFIX = 'voice-os-shell-';
+const PREFIX = 'fares-blur-shell-';
 const CACHE = PREFIX + BUILD;
 const paths = new Set(SHELL);
 
@@ -12,12 +12,12 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('message', (event) => {
-  if (event.data?.type === 'VOICE_OS_ACTIVATE_UPDATE') event.waitUntil(self.skipWaiting());
+  if (event.data?.type === 'FARES_BLUR_ACTIVATE_UPDATE') event.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    const previous = (await caches.keys()).filter((key) => key.startsWith(PREFIX) && key !== CACHE);
+    const previous = (await caches.keys()).filter((key) => key !== CACHE && (key.startsWith(PREFIX) || key.startsWith('voice-os-shell-')));
     // Retain at most one previous shell's hashed assets for a tab still on the previous page.
     await Promise.all(previous.slice(0, -1).map((key) => caches.delete(key)));
     await self.clients.claim();

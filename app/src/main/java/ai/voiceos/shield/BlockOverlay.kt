@@ -54,7 +54,7 @@ internal object BlockOverlay {
         val ctx = ProtectionManager.localizedContext(context)
         val density = ctx.resources.displayMetrics.density
         fun dp(value: Int) = (value * density).toInt()
-        val fontFamilyName = (context.applicationContext as? ai.voiceos.VoiceOsApplication)
+        val fontFamilyName = (context.applicationContext as? ai.voiceos.FaresBlurApplication)
             ?.settings?.state?.value?.font?.familyName ?: "sans-serif"
         val normalTypeface = android.graphics.Typeface.create(fontFamilyName, android.graphics.Typeface.NORMAL)
         val boldTypeface = android.graphics.Typeface.create(fontFamilyName, android.graphics.Typeface.BOLD)

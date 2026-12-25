@@ -146,7 +146,7 @@ export function useInstallation() {
     if (worker) {
       requestedActivation.current = true;
       setStatus('applying');
-      worker.postMessage({ type: 'VOICE_OS_ACTIVATE_UPDATE' });
+      worker.postMessage({ type: 'FARES_BLUR_ACTIVATE_UPDATE' });
     } else if (status === 'waiting') window.location.reload(); // Another window already activated it.
   }
 

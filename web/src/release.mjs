@@ -1,7 +1,7 @@
 export const ANDROID_APP_ID = 'ai.voiceos';
 export const APK_MAX_SIZE = 160 * 1024 * 1024;
 export const RELEASE_PATH = '/api/android/release';
-export const apkName = (code) => `voice-os-${code}.apk`;
+export const apkName = (code) => `fares-blur-${code}.apk`;
 export const apkPath = (code) => `/downloads/${apkName(code)}`;
 
 export function parseRelease(input) {

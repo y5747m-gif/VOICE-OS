@@ -1,6 +1,6 @@
 export const copy = {
   ar: {
-    nameLine: 'فارس بلور — درع حماية على موبايلك', home: 'المساعد', actions: 'الأوامر', history: 'السجل', settings: 'الإعدادات', language: 'Switch to English',
+    nameLine: 'درع حماية على موبايلك', home: 'المساعد', actions: 'الأوامر', history: 'السجل', settings: 'الإعدادات', language: 'Switch to English',
     eyebrow: 'درع الحماية على الجهاز', headline: ['موبايلك،', 'محمي ونضيف.'], intro: 'نزّل تطبيق Android وحمايته هتشتغل على موبايلك نفسه: بتمنع المواقع والتطبيقات والصور الإباحية محليًا، من غير حساب ومن غير رفع أي حاجة.', web: 'نسخة الويب',
     console: 'المساعد الصوتي', ready: 'جاهز', listening: 'بيسمعك', transcribing: 'بيفهم كلامك', prepared: 'مستني اختيارك', opened: 'تم طلب الفتح', 'opened-tab': 'اتفتح في التبويب الحالي', handoff: 'اتحول للتطبيق', download: 'بنحولك على مكان التحميل', error: 'مش متاح', stopped: 'متوقّف',
     stageTitle: 'أقدر أساعدك في إيه؟', stageListening: 'اتكلم، أنا سامعك.', stageWait: 'براجع الأمر...', stagePrepared: 'الأمر جاهز للفتح.', stageOpened: 'طلب الفتح اتبعت.', stageStopped: 'الاستماع وقف.', stageError: 'ممكن نجرّب تاني.',
@@ -60,9 +60,9 @@ export const copy = {
     },
   },
   en: {
-    nameLine: 'Fares Blur — your on-device shield', home: 'Assistant', actions: 'Actions', history: 'History', settings: 'Settings', language: 'التحويل للعربية',
+    nameLine: 'Your on-device shield', home: 'Assistant', actions: 'Actions', history: 'History', settings: 'Settings', language: 'التحويل للعربية',
     eyebrow: 'ON-DEVICE SHIELD', headline: ['Your phone,', 'kept clean.'], intro: 'Download the Android app and its shield runs on the phone itself: it blocks porn sites, adult apps and images locally — no account, nothing uploaded.', web: 'Web edition',
-    console: 'VOICE CONSOLE', ready: 'Ready', listening: 'Listening', transcribing: 'Transcribing', prepared: 'Ready to open', opened: 'Launch requested', 'opened-tab': 'Opened in this tab', handoff: 'Handed off to the app', download: 'Going to the download page', error: 'Unavailable', stopped: 'Stopped',
+    console: 'FARES BLUR CONSOLE', ready: 'Ready', listening: 'Listening', transcribing: 'Transcribing', prepared: 'Ready to open', opened: 'Launch requested', 'opened-tab': 'Opened in this tab', handoff: 'Handed off to the app', download: 'Going to the download page', error: 'Unavailable', stopped: 'Stopped',
     stageTitle: 'What can I help you open?', stageListening: 'Go ahead. I’m listening.', stageWait: 'Checking the command…', stagePrepared: 'Your command is ready.', stageOpened: 'Launch request sent.', stageStopped: 'Listening stopped.', stageError: 'Let’s try again.',
     hint: 'Try saying “Open YouTube”', hintListening: 'Say one command. Tap again when you’re done.', hintCaptured: 'Review the result below before continuing.',
     press: 'Press to talk', finish: 'Finish speaking', wait: 'Checking speech', stop: 'Stop', input: 'Write a command', placeholder: 'Or type a command here…', submit: 'Run command',

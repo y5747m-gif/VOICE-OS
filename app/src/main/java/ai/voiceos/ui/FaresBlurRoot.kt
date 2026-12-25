@@ -72,7 +72,7 @@ internal enum class Page(val title: Int, val glyph: Glyph) {
 }
 
 @Composable
-internal fun VoiceOsRoot(
+internal fun FaresBlurRoot(
     activity: Activity,
     model: SessionViewModel,
     site: SiteViewModel,
@@ -82,7 +82,7 @@ internal fun VoiceOsRoot(
     onRequestVpn: () -> Unit,
     onRequestScreenCapture: () -> Unit,
 ) {
-    val shieldStore = remember(activity) { (activity.application as ai.voiceos.VoiceOsApplication).shield }
+    val shieldStore = remember(activity) { (activity.application as ai.voiceos.FaresBlurApplication).shield }
     val siteState by site.state.collectAsStateWithLifecycle()
     val config by model.settings.collectAsStateWithLifecycle()
     val session by model.session.collectAsStateWithLifecycle()

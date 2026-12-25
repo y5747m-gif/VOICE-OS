@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.dp
 import ai.voiceos.MainActivity
 import ai.voiceos.R
 import ai.voiceos.core.BlockCategory
-import ai.voiceos.VoiceOsApplication
+import ai.voiceos.FaresBlurApplication
 import ai.voiceos.ui.Glyph
 import ai.voiceos.ui.composeFamily
 import ai.voiceos.ui.Mark
@@ -42,7 +42,7 @@ class BlockActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val category = intent.getStringExtra(EXTRA_CATEGORY)
             ?.let { runCatching { BlockCategory.valueOf(it) }.getOrNull() } ?: BlockCategory.TEXT
-        val font = (application as VoiceOsApplication).settings.state.value.font
+        val font = (application as FaresBlurApplication).settings.state.value.font
         setContent {
             VoiceTheme(dark = true, fontFamily = font.composeFamily()) {
                 Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxWidth()) {

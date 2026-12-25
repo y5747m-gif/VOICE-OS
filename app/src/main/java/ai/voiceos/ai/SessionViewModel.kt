@@ -4,7 +4,7 @@ import android.app.Activity
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import ai.voiceos.VoiceOsApplication
+import ai.voiceos.FaresBlurApplication
 import ai.voiceos.actions.AndroidActions
 import ai.voiceos.core.ActionResult
 import ai.voiceos.core.CommandEngine
@@ -40,7 +40,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.yield
 
 /** Owns a single foreground operation. Raw utterances live only in this ViewModel. */
-internal class SessionViewModel(private val app: VoiceOsApplication) : ViewModel() {
+internal class SessionViewModel(private val app: FaresBlurApplication) : ViewModel() {
     val settings = app.settings.state
     private val actions = AndroidActions()
     private val engine = CommandEngine(LocalInterpreter(), actions)
@@ -328,7 +328,7 @@ internal class SessionViewModel(private val app: VoiceOsApplication) : ViewModel
     private fun display(text: String) = if (text.length <= LocalInterpreter.MAX_COMMAND_LENGTH) text
         else text.take(LocalInterpreter.MAX_COMMAND_LENGTH) + "…"
 
-    class Factory(private val app: VoiceOsApplication) : ViewModelProvider.Factory {
+    class Factory(private val app: FaresBlurApplication) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
             require(modelClass == SessionViewModel::class.java)

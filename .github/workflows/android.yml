@@ -35,7 +35,7 @@ jobs:
       - name: Build and lint Android
         run: |
           set -o pipefail
-          log="$RUNNER_TEMP/voice-os-gradle.log"
+          log="$RUNNER_TEMP/fares-blur-gradle.log"
           if ./gradlew --no-daemon --console=plain :core:test :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest 2>&1 | tee "$log"; then
             exit 0
           fi

@@ -11,7 +11,7 @@ import { createWebServer } from '../server/app.mjs';
 import { apkName, apkPath, ANDROID_APP_ID } from '../src/release.mjs';
 
 // Test the production server and real Chromium workers, without changing the running preview.
-const tmp = await mkdtemp(join(tmpdir(), 'voice-os-pwa-test-'));
+const tmp = await mkdtemp(join(tmpdir(), 'fares-blur-pwa-test-'));
 let browser;
 let server;
 

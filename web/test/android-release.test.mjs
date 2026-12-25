@@ -17,7 +17,7 @@ const release = {
 };
 
 async function withServer(t, run, pins = signer) {
-  const directory = await mkdtemp(join(tmpdir(), 'voice-os-http-test-'));
+  const directory = await mkdtemp(join(tmpdir(), 'fares-blur-http-test-'));
   const server = createWebServer({ directory: join(directory, 'assets-only-web-root'), android: { directory, signer: pins } }).listen(0, '127.0.0.1');
   t.after(async () => {
     await new Promise((resolve) => server.close(resolve));
@@ -39,7 +39,7 @@ test('rejects wrong packages, redirect/traversal paths and invalid release field
   assert.deepEqual(parseRelease(release), release);
   for (const change of [{ schema: 0 }, { applicationId: 'ai.other' }, { versionCode: 0 }, { versionCode: 2_100_000_001 },
     { versionName: '<b>Update</b>' }, { minSdk: 25 }, { sizeBytes: 1 }, { sha256: '0'.repeat(63) }, { signingSha256: null },
-    { downloadPath: 'https://other.example/voice-os-8.apk' }, { downloadPath: '//other.example/voice-os-8.apk' },
+    { downloadPath: 'https://other.example/fares-blur-8.apk' }, { downloadPath: '//other.example/fares-blur-8.apk' },
     { downloadPath: '/downloads/../voice-os-8.apk' }, { downloadPath: apkPath(7) }]) {
     assert.equal(parseRelease({ ...release, ...change }), null, JSON.stringify(change));
   }
@@ -62,7 +62,7 @@ test('verified file is streamed with metadata, HEAD and single byte ranges', (t)
   const [metadata, response] = await Promise.all([request(RELEASE_PATH), request(apkPath(8))]);
   assert.deepEqual(await metadata.json(), { schema: 1, release });
   assert.equal(response.status, 200);
-  assert.equal(response.headers.get('content-disposition'), 'attachment; filename="voice-os-8.apk"');
+  assert.equal(response.headers.get('content-disposition'), 'attachment; filename="fares-blur-8.apk"');
   assert.equal(response.headers.get('content-type'), 'application/vnd.android.package-archive');
   assert.equal(response.headers.get('cache-control'), 'no-store');
   assert.deepEqual(Buffer.from(await response.arrayBuffer()), bytes);

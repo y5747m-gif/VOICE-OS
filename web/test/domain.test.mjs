@@ -22,6 +22,12 @@ test('compound, sensitive, oversized and arbitrary-URL requests are not prepared
   assert.deepEqual(interpretCommand(' '), { code: 'empty' });
 });
 
+test('the sample voice line introduces Fares Blur, not the old name', () => {
+  assert.match(voiceLine({ locale: 'ar', code: 'sample' }), /فارس بلور/);
+  assert.match(voiceLine({ locale: 'en', code: 'sample' }), /Fares Blur/);
+  assert.doesNotMatch(voiceLine({ locale: 'en', code: 'sample' }), /Voice OS/);
+});
+
 test('voice responses acknowledge a browser request, not completion inside the destination', () => {
   assert.equal(voiceLine({ locale: 'en', code: 'opened', actionId: 'youtube' }), 'I asked the browser to open YouTube in a new tab.');
   assert.equal(voiceLine({ locale: 'en', code: 'opened', actionId: 'not-in-the-catalogue' }), null);

@@ -18,10 +18,10 @@ import ai.voiceos.shield.ProtectionManager
 import ai.voiceos.shield.ScreenScanService
 import ai.voiceos.shield.ShieldVpnService
 import ai.voiceos.site.SiteViewModel
-import ai.voiceos.ui.VoiceOsRoot
+import ai.voiceos.ui.FaresBlurRoot
 
 class MainActivity : ComponentActivity() {
-    private val model by viewModels<SessionViewModel> { SessionViewModel.Factory(application as VoiceOsApplication) }
+    private val model by viewModels<SessionViewModel> { SessionViewModel.Factory(application as FaresBlurApplication) }
     private val site by viewModels<SiteViewModel>()
     private var resumed = false
     private var permissionForVoice: Boolean? = null
@@ -57,7 +57,7 @@ class MainActivity : ComponentActivity() {
         if (Build.VERSION.SDK_INT >= 33) setRecentsScreenshotEnabled(false)
         consumeDeepLink(intent)
         setContent {
-            VoiceOsRoot(
+            FaresBlurRoot(
                 activity = this,
                 model = model,
                 site = site,
@@ -76,10 +76,10 @@ class MainActivity : ComponentActivity() {
         consumeDeepLink(intent)
     }
 
-    /** The web edition sends voiceos://open?action=<catalogue key>; only catalogue keys run. */
+    /** The web edition sends faresblur://open?action=<catalogue key> (legacy voiceos:// too); only catalogue keys run. */
     private fun consumeDeepLink(intent: Intent?) {
         val data = intent?.data ?: return
-        if (!data.scheme?.equals("voiceos", ignoreCase = true) || data.host?.equals("open", ignoreCase = true) != true) return
+        if (data.scheme?.lowercase() !in setOf("faresblur", "voiceos") || data.host?.equals("open", ignoreCase = true) != true) return
         pendingDeepLink = DeviceAction.fromKey(data.getQueryParameter("action") ?: "")
     }
 

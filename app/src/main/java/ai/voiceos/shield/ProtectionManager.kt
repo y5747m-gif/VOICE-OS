@@ -10,7 +10,7 @@ import android.net.VpnService
 import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
-import ai.voiceos.VoiceOsApplication
+import ai.voiceos.FaresBlurApplication
 import ai.voiceos.settings.VoiceLanguage
 import ai.voiceos.settings.localized
 
@@ -23,11 +23,11 @@ internal data class ShieldAppOption(val packageName: String, val label: String)
 internal object ProtectionManager {
 
     fun store(context: Context): ShieldStore =
-        (context.applicationContext as VoiceOsApplication).shield
+        (context.applicationContext as FaresBlurApplication).shield
 
     /** Overlay/service UI follows the in-app language choice, not only the system locale. */
     fun localizedContext(context: Context): Context {
-        val language = (context.applicationContext as? VoiceOsApplication)
+        val language = (context.applicationContext as? FaresBlurApplication)
             ?.settings?.state?.value?.language ?: VoiceLanguage.ARABIC
         return context.localized(language)
     }
