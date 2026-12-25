@@ -89,7 +89,7 @@ android {
         jniLibs { useLegacyPackaging = false }
     }
 
-    // The vision model is optional at build time. When tools/fetch_model.sh has placed a
+    // The vision model is optional at build time. When tools/verify_model_assets.sh validates a
     // .tflite file in app/src/main/assets/models/ it is packaged; otherwise the app runs
     // with the documented on-device heuristic baseline engine.
     androidResources { noCompress += listOf("tflite", "onnx") }

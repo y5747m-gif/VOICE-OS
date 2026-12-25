@@ -71,7 +71,11 @@ inference entirely; scene-change estimation separates image vs video events.
 **FARES SAFE WEB** — DNS filtering through a local `VpnService` that routes **only** the two
 upstream resolver addresses, answers blocked names locally, relays everything else over a
 protected socket, detects SafeSearch targets, and blocks common encrypted-DNS endpoints to
-resist bypass. Arabic + English search classification with normalisation (diacritics, alef/yaa
+resist bypass. The APK bundles a **39-domain curated seed** (enough to prove the path works on a
+fresh install); the full list is fetched on demand (`Settings → Web → Update blocklist`) or at
+build time with `tools/fetch_blocklist.sh`, and the Web screen always shows the live entry count.
+A DNS block is a hard wall for a domain, but it cannot see paths, in-app browsers, or content
+served from an allowed domain. Arabic + English search classification with normalisation (diacritics, alef/yaa
 folding, leetspeak, repeated characters) and safe-context damping.
 
 **Protection Service Manager** — every layer (image, video, screen, web, search, overlay, AI)

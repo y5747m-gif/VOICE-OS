@@ -3,6 +3,14 @@
 FARES BLUR is a filter, not a guarantee. This file exists so nobody — user, reviewer or
 developer — can be misled by the UI.
 
+## Bundled blocklist size
+
+`app/src/main/assets/blocklist/seed_blocklist.txt` contains **39 curated domains**, not a
+full adult-domain list (hundreds of thousands of entries would bloat the APK and go stale
+before release). A fresh install therefore blocks the most-visited sites only; run
+`tools/fetch_blocklist.sh` at build time or `Settings → Web → Update blocklist` at runtime to
+get the full, validated list. The UI always displays the real entry count, never a claimed one.
+
 ## 1. Screen capture
 
 | Limit | Technical reason | What the app does |
