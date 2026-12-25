@@ -165,12 +165,23 @@ class ScreenBlurService : Service() {
                 runCatching { startActivity(home) }
                 true
             }
-            BlurOverlay.show(
-                context = applicationContext,
-                category = BlockCategory.IMAGE,
-                onBack = leave,
-                onHome = { leave() },
-            )
+            if (ProtectionManager.canDrawOverlays(applicationContext)) {
+                BlurOverlay.show(
+                    context = applicationContext,
+                    category = BlockCategory.IMAGE,
+                    onBack = leave,
+                    onHome = { leave() },
+                )
+            } else {
+                // Without the overlay permission the full-screen block screen is the only cover.
+                runCatching {
+                    startActivity(
+                        Intent(applicationContext, BlockActivity::class.java)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            .putExtra(BlockActivity.EXTRA_CATEGORY, BlockCategory.IMAGE.name),
+                    )
+                }
+            }
         }
     }
 
