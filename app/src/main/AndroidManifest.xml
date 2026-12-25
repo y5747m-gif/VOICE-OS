@@ -43,6 +43,7 @@
         <!-- Shield: local DNS filtering through the system VPN framework. -->
         <service
             android:name=".shield.ShieldVpnService"
+            android:exported="true"
             android:label="@string/nav_shield"
             android:permission="android.permission.BIND_VPN_SERVICE">
             <intent-filter>
@@ -53,6 +54,7 @@
         <!-- Shield: foreground-app and on-screen text monitoring. -->
         <service
             android:name=".shield.ShieldAccessibilityService"
+            android:exported="true"
             android:label="@string/shield_accessibility_label"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <meta-data
